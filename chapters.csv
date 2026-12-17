@@ -1,4 +1,4 @@
 chapter_id,lvl,subject,chapter,status,tries,notes_batch,hindi_batch,in_tokens,out_tokens,cost_usd,detail,updated
-8700677e-02d9-467d-81ac-9bf99ad32523,Class 6,Science – Curiosity,Diversity in the Living World,waiting,0,msgbatch_01RxYQLY3bbvDHVmo2H7aSGr,,64863,109080,0.03052,retest after copy-fix change,2026-12-17 16:01
-2c67cbe8-5ff8-40c5-b0c7-6a127d6c3c2f,Class 6,Science – Curiosity,Exploring Magnets,waiting,0,msgbatch_01RxYQLY3bbvDHVmo2H7aSGr,,43291,119280,0.03192,retest after copy-fix change,2026-12-17 16:01
-820421de-602e-444f-ab7c-2143d985b104,Class 6,Science – Curiosity,Measurement of Length and Motion,waiting,0,msgbatch_01RxYQLY3bbvDHVmo2H7aSGr,,48713,99182,0.02717,retest after copy-fix change,2026-12-17 16:01
+8700677e-02d9-467d-81ac-9bf99ad32523,Class 6,Science – Curiosity,Diversity in the Living World,done,2,msgbatch_01C74VUXAWHPXyN8Y7jU74y6,msgbatch_01DsYxvvWizKMHjYuoGiqN8L,130992,192080,0.05451,"17 pages, 8 diagrams + Hindi 16 pages, worksheets 10/10/10, bank 12",2026-12-17 16:17
+2c67cbe8-5ff8-40c5-b0c7-6a127d6c3c2f,Class 6,Science – Curiosity,Exploring Magnets,done,2,msgbatch_01C74VUXAWHPXyN8Y7jU74y6,msgbatch_01DsYxvvWizKMHjYuoGiqN8L,97574,201890,0.05529,"17 pages, 9 diagrams + Hindi 17 pages, worksheets 10/10/9, bank 13",2026-12-17 16:17
+820421de-602e-444f-ab7c-2143d985b104,Class 6,Science – Curiosity,Measurement of Length and Motion,done,3,msgbatch_016LauoiBSesQXCT2vqJ9YFT,msgbatch_01DsYxvvWizKMHjYuoGiqN8L,115233,186056,0.05215,"16 pages, 7 diagrams + Hindi 15 pages, worksheets 10/10/10, bank 12",2026-12-17 16:17
