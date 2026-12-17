@@ -21,6 +21,10 @@ OUTPUT: only an HTML fragment (no ```, no <html>, <head>, <body> or <style>). Us
   <div class="cfoot">ITN Institute · ITN Knowledge Library · EMAIL</div>
 </section>
 <h2>What you will learn</h2> <ol class="toc"><li>…</li></ol>
+<h2>Basics first</h2> <div class="box def"><ul><li><b>Basic idea:</b> simple explanation + a tiny example</li></ul></div>
+  (BEFORE the chapter: only the earlier ideas that THIS chapter uses — from previous classes, earlier chapters or
+  everyday life — explained very simply so a weak student can follow the rest. 4 to 8 points, about half a page.
+  Not a full revision of old classes: only what this chapter needs. In Hindi notes the heading is "पहले बेसिक समझें".)
 Then the main teaching sections, each an <h2> with short paragraphs, <ul> lists, <table> (with <th> header row) where useful, and these boxes:
   <div class="box def"><ul><li><b>Term:</b> meaning</li></ul></div>   (key definitions)
   <div class="ex"><b>Example</b><br>…</div>                            (worked examples, solved step by step for numericals)
