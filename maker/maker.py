@@ -20,7 +20,7 @@ Env:
   MAX_WAIT_MIN   longest wait for one batch (default 300)
   NOTES_EMAIL    optional, printed on the PDF cover/footer
 """
-import ast, csv, json, operator, os, re, subprocess, sys, time
+import ast, csv, html as htmllib, json, operator, os, re, subprocess, sys, time
 from pathlib import Path
 
 import anthropic
@@ -35,7 +35,7 @@ ERRORS = ROOT / "errors.csv"
 WORK = OUT / "work"
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5").strip() or "claude-haiku-5-5"
 MAX_WAIT = float(os.environ.get("MAX_WAIT_MIN", "300") or 300)
-MAX_TRIES = 3
+MAX_TRIES = 4
 # Haiku 5.5 list price per million tokens; the Batch API charges half.
 PRICE_IN, PRICE_OUT, PRICE_CACHE_READ = 0.10, 0.50, 0.01
 BATCH = 0.5
@@ -280,15 +280,63 @@ def notes_request(ch, text, fix=""):
             "messages": [{"role": "user", "content": p}]}
 
 
-def rewrite_request(html, hits):
-    p = ("Below are study notes (HTML). Some phrases in them are copied word for word from a textbook, which is not allowed. "
-         "Rewrite ONLY the sentences that contain these phrases, in your own simple words, keeping the meaning and the "
-         "same language. If a phrase is from a table of sample data or a list of steps, summarise it instead of copying it. "
-         "Keep all other text, HTML tags, classes, headings and questions exactly as they are. Output only the full corrected HTML.\n\n"
-         "COPIED PHRASES:\n" + "\n".join("- " + h for h in hits) + "\n\nNOTES HTML:\n" + html)
-    return {"model": MODEL, "max_tokens": 40000, "thinking": {"type": "disabled"}, "output_config": {"effort": "low"},
+def text_nodes(html):
+    """(start, end, text) of each piece of visible text between tags (not inside style/script)."""
+    out = []
+    for m in re.finditer(r">([^<>]+)<", html):
+        t = m.group(1)
+        if not re.search(r"[A-Za-z\u0900-\u097f]", t): continue
+        tag = re.findall(r"<\s*(/?)\s*([a-zA-Z]+)", html[max(0, m.start() - 300):m.start() + 1])
+        if tag and not tag[-1][0] and tag[-1][1].lower() in ("style", "script"): continue
+        out.append((m.start(1), m.end(1), t))
+    return out
+
+
+def mark_nodes(html, hits):
+    """Which text pieces hold the copied phrases (a phrase may run over up to 6 pieces)."""
+    nodes = text_nodes(html)
+    nw = [" ".join(words(t)) for _, _, t in nodes]
+    marked = set()
+    for h in hits:
+        for i in range(len(nodes)):
+            acc = ""
+            for j in range(i, min(i + 6, len(nodes))):
+                acc = (acc + " " + nw[j]).strip()
+                if f" {h} " in f" {acc} ":
+                    a = i
+                    while a < j and f" {h} " in " " + " ".join(nw[a + 1:j + 1]) + " ": a += 1
+                    marked.update(range(a, j + 1)); break
+            else:
+                continue
+            break
+    return nodes, sorted(marked)
+
+
+PARA_SCHEMA = {"type": "object", "properties": {"items": {"type": "array", "items": {"type": "string"}}},
+               "required": ["items"], "additionalProperties": False}
+
+
+def rewrite_request(texts):
+    """Only the copied pieces go back to Claude: small and cheap. Python puts the new words back."""
+    p = ("Each item below is a piece of a student's study notes that copies a textbook word for word, which is not allowed. "
+         "Rewrite every item in your own simple words: same language, same meaning, about the same length. "
+         "Never keep 6 or more words in a row from the item (names, terms, numbers and formulas are fine). "
+         "If an item is a question or an option of a question, ask the same thing in different words. "
+         "Return exactly one rewritten item for each input item, in the same order.\n\nITEMS (JSON):\n"
+         + json.dumps(texts, ensure_ascii=False))
+    return {"model": MODEL, "max_tokens": 16000, "thinking": {"type": "disabled"},
+            "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": PARA_SCHEMA}},
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": p}]}
+
+
+def apply_rewrite(html, nodes, marked, items):
+    if len(items) != len(marked): raise RuntimeError(f"rewrite gave {len(items)} pieces for {len(marked)}")
+    for k, new in sorted(zip(marked, items), reverse=True):
+        a, b, old = nodes[k]
+        lead, trail = old[:len(old) - len(old.lstrip())], old[len(old.rstrip()):]
+        html = html[:a] + lead + htmllib.escape(new.strip(), quote=False) + trail + html[b:]
+    return html
 
 
 def ws_request(ch, text):
@@ -390,8 +438,11 @@ def main():
         reqs = {}
         redo_used = set(redo)
         for cid in need:
-            reqs[f"n-{cid}"] = (rewrite_request(*redo[cid]) if cid in redo
-                                else notes_request(first[cid], text[cid], fix.get(cid, "")))
+            if cid in redo:
+                h0, nodes, marked = redo[cid]
+                reqs[f"n-{cid}"] = rewrite_request([htmllib.unescape(nodes[k][2]).strip() for k in marked])
+            else:
+                reqs[f"n-{cid}"] = notes_request(first[cid], text[cid], fix.get(cid, ""))
             if cid not in ws:
                 reqs[f"w-{cid}"] = ws_request(first[cid], text[cid])
             set_row(state, cid, status="notes_sent", tries=int(state[cid].get("tries") or 0) + 1)
@@ -411,14 +462,20 @@ def main():
             try:
                 if isinstance(m, str) or m is None: raise RuntimeError(m or "no answer")
                 add_usage(state, cid, m.usage, "rewrite" if round_no and cid in redo_used else "notes")
-                html = clean(text_of(m))
+                if cid in redo_used:
+                    h0, nodes, marked = redo[cid]
+                    html = apply_rewrite(h0, nodes, marked, json.loads(text_of(m))["items"])
+                else:
+                    html = clean(text_of(m))
                 why = check(html, ch, last_try=round_no == MAX_TRIES - 1)
                 hits = copied(html, text[cid])
                 if hits:
                     why.append(f"{len(hits)} phrase(s) copied from the book, e.g. \"{hits[0]}\"")
                 redo.pop(cid, None)
                 if hits and len(why) == 1:
-                    redo[cid] = (html, hits)   # only copying is wrong: fix just those sentences
+                    nodes, marked = mark_nodes(html, hits)
+                    if marked:
+                        redo[cid] = (html, nodes, marked)   # only copying is wrong: fix just those pieces
                 if why:
                     fix[cid] = "; ".join(why)
                     print(f"  ✗ {ch['chapter']}: {fix[cid]}", flush=True)
