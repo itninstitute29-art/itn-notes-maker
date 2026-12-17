@@ -1,0 +1,26 @@
+{
+ "Class 9 (ICSE)": {
+  "English": "3fb624f4-f4b6-11e9-a8ee-02f21f5619c4",
+  "Mathematics": "3fff2c44-f4b6-11e9-9784-02f21f5619c4",
+  "Physics": "b0ba297a-f574-11e9-951a-02f21f5619c4",
+  "Chemistry": "b0bac290-f574-11e9-8a0f-02f21f5619c4",
+  "Biology": "3f961362-f4b6-11e9-8408-02f21f5619c4",
+  "History & Civics": "3fe112f4-f4b6-11e9-950a-02f21f5619c4",
+  "Geography": "d7e1302a-f574-11e9-9447-02f21f5619c4",
+  "Computer Applications": "3f9757ae-f4b6-11e9-9240-02f21f5619c4",
+  "Economics": "3fb4962a-f4b6-11e9-997d-02f21f5619c4",
+  "Commercial Studies": "3f9777ac-f4b6-11e9-a504-02f21f5619c4"
+ },
+ "Class 10 (ICSE)": {
+  "English": "2e620de6-f4b4-11e9-85c4-02f21f5619c4",
+  "Mathematics": "2e8fec98-f4b4-11e9-aad1-02f21f5619c4",
+  "Physics": "2eadb854-f4b4-11e9-acaa-02f21f5619c4",
+  "Chemistry": "2e2cc6b8-f4b4-11e9-8453-02f21f5619c4",
+  "Biology": "2e2d5f92-f4b4-11e9-be4f-02f21f5619c4",
+  "History & Civics": "2e760d82-f4b4-11e9-b985-02f21f5619c4",
+  "Geography": "2e70f93c-f4b4-11e9-be2b-02f21f5619c4",
+  "Computer Applications": "2e4fccee-f4b4-11e9-8018-02f21f5619c4",
+  "Economics": "2e5803d2-f4b4-11e9-84e8-02f21f5619c4",
+  "Commercial Studies": "2e455b10-f4b4-11e9-85cd-02f21f5619c4"
+ }
+}

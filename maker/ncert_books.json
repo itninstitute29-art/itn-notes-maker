@@ -1,0 +1,608 @@
+{
+"Class 1|English – Mridang": [
+[
+"aemr1",
+9
+]
+],
+"Class 1|Hindi – Sarangi": [
+[
+"ahsr1",
+19
+]
+],
+"Class 1|Mathematics – Joyful Mathematics": [
+[
+"aejm1",
+13
+]
+],
+"Class 2|English – Mridang": [
+[
+"bemr1",
+13
+]
+],
+"Class 2|Hindi – Sarangi": [
+[
+"bhsr1",
+26
+]
+],
+"Class 2|Mathematics – Joyful Mathematics": [
+[
+"bejm1",
+11
+]
+],
+"Class 3|English – Santoor": [
+[
+"cesa1",
+12
+]
+],
+"Class 3|Hindi – Veena": [
+[
+"chve1",
+18
+]
+],
+"Class 3|Mathematics – Maths Mela": [
+[
+"cemm1",
+14
+]
+],
+"Class 3|The World Around Us (EVS) – Our Wondrous World": [
+[
+"ceev1",
+12
+]
+],
+"Class 4|English – Santoor": [
+[
+"desa1",
+12
+]
+],
+"Class 4|Hindi – Veena": [
+[
+"dhve1",
+13
+]
+],
+"Class 4|Mathematics – Maths Mela": [
+[
+"demm1",
+14
+]
+],
+"Class 4|The World Around Us (EVS) – Our Wondrous World": [
+[
+"deev1",
+10
+]
+],
+"Class 5|English – Santoor": [
+[
+"eesa1",
+10
+]
+],
+"Class 5|Hindi – Veena": [
+[
+"ehve1",
+12
+]
+],
+"Class 5|Mathematics – Maths Mela": [
+[
+"eemm1",
+15
+]
+],
+"Class 5|The World Around Us (EVS) – Our Wondrous World": [
+[
+"eeev1",
+10
+]
+],
+"Class 6|English – Poorvi": [
+[
+"fepr1",
+5
+]
+],
+"Class 6|Hindi – Malhar": [
+[
+"fhml1",
+13
+]
+],
+"Class 6|Mathematics – Ganita Prakash": [
+[
+"fegp1",
+10
+]
+],
+"Class 6|Sanskrit – Deepakam": [
+[
+"fsde1",
+16
+]
+],
+"Class 6|Science – Curiosity": [
+[
+"fecu1",
+12
+]
+],
+"Class 6|Social Science – Exploring Society: India and Beyond": [
+[
+"fees1",
+14
+]
+],
+"Class 7|English – Poorvi": [
+[
+"gepr1",
+5
+]
+],
+"Class 7|Hindi – Malhar": [
+[
+"ghml1",
+10
+]
+],
+"Class 7|Mathematics – Ganita Prakash Part I": [
+[
+"gegp1",
+8
+]
+],
+"Class 7|Mathematics – Ganita Prakash Part II": [
+[
+"gegp2",
+7
+]
+],
+"Class 7|Sanskrit – Deepakam": [
+[
+"gsde1",
+15
+]
+],
+"Class 7|Science – Curiosity": [
+[
+"gecu1",
+12
+]
+],
+"Class 7|Social Science – Exploring Society: India and Beyond Part I": [
+[
+"gees1",
+12
+]
+],
+"Class 7|Social Science – Exploring Society: India and Beyond Part II": [
+[
+"gees2",
+8
+]
+],
+"Class 8|English – Poorvi": [
+[
+"hepr1",
+5
+]
+],
+"Class 8|Hindi – Malhar": [
+[
+"hhml1",
+10
+]
+],
+"Class 8|Mathematics – Ganita Prakash Part I": [
+[
+"hegp1",
+7
+]
+],
+"Class 8|Mathematics – Ganita Prakash Part II": [
+[
+"hegp2",
+7
+]
+],
+"Class 8|Sanskrit – Deepakam": [
+[
+"hsde1",
+16
+]
+],
+"Class 8|Science – Curiosity": [
+[
+"hecu1",
+13
+]
+],
+"Class 8|Social Science – Exploring Society: India and Beyond Part I": [
+[
+"hees1",
+7
+]
+],
+"Class 8|Social Science – Exploring Society: India and Beyond Part II": [
+[
+"hees2",
+8
+]
+],
+"Class 9|English – Kaveri": [
+[
+"iebe1",
+8
+]
+],
+"Class 9|English – Moments (Supplementary)": [
+[
+"iemo1",
+16
+]
+],
+"Class 9|Hindi – Ganga": [
+[
+"ihga1",
+12
+]
+],
+"Class 9|Mathematics – Ganita Manjari Part I": [
+[
+"iemh1",
+8
+]
+],
+"Class 9|Mathematics – Ganita Manjari Part II": [
+[
+"iemh2",
+6
+]
+],
+"Class 9|Sanskrit – Sharada": [
+[
+"ihsh1",
+16
+]
+],
+"Class 9|Science – Exploration": [
+[
+"iesc1",
+13
+]
+],
+"Class 9|Social Science – Understanding Society: India and Beyond Part I": [
+[
+"iest1",
+9
+]
+],
+"Class 9|Social Science – Understanding Society: India and Beyond Part II": [
+[
+"iest2",
+6
+]
+],
+"Class 11|Accountancy – Financial Accounting Part 1": [
+[
+"keac1",
+7
+]
+],
+"Class 11|Accountancy – Financial Accounting Part 2": [
+[
+"keac2",
+2
+]
+],
+"Class 11|Biology – Biology": [
+[
+"kebo1",
+19
+]
+],
+"Class 11|Business Studies – Business Studies": [
+[
+"kebs1",
+11
+]
+],
+"Class 11|Chemistry – Chemistry Part 1 & 2": [
+[
+"kech1",
+6
+],
+[
+"kech2",
+3
+]
+],
+"Class 11|Computer Science – Computer Science": [
+[
+"kecs1",
+11
+]
+],
+"Class 11|Economics – Indian Economic Development": [
+[
+"keec1",
+8
+]
+],
+"Class 11|Economics – Statistics for Economics": [
+[
+"kest1",
+8
+]
+],
+"Class 11|English Core – Hornbill (Poems)": [
+[
+"kehb1",
+14
+]
+],
+"Class 11|English Core – Hornbill (Prose)": [
+[
+"kehb1",
+14
+]
+],
+"Class 11|English Core – Snapshots (Supplementary)": [
+[
+"kesp1",
+5
+]
+],
+"Class 11|Geography – Fundamentals of Physical Geography": [
+[
+"kegy2",
+14
+]
+],
+"Class 11|Geography – India – Physical Environment": [
+[
+"kegy1",
+6
+]
+],
+"Class 11|Hindi Core – Aroh Bhag 1": [
+[
+"khar1",
+16
+]
+],
+"Class 11|Hindi Core – Vitan Bhag 1": [
+[
+"khvt1",
+5
+]
+],
+"Class 11|History – Themes in World History": [
+[
+"kehs1",
+7
+]
+],
+"Class 11|Mathematics – Mathematics": [
+[
+"kemh1",
+14
+]
+],
+"Class 11|Physics – Physics Part 1 & 2": [
+[
+"keph1",
+7
+],
+[
+"keph2",
+7
+]
+],
+"Class 11|Political Science – Indian Constitution at Work": [
+[
+"keps2",
+10
+]
+],
+"Class 11|Political Science – Political Theory": [
+[
+"keps1",
+8
+]
+],
+"Class 11|Psychology – Psychology": [
+[
+"kepy1",
+8
+]
+],
+"Class 11|Sociology – Introducing Sociology": [
+[
+"kesy1",
+5
+]
+],
+"Class 11|Sociology – Understanding Society": [
+[
+"kesy2",
+5
+]
+],
+"Class 12|Accountancy – Accountancy Part 1 – Partnership": [
+[
+"leac1",
+4
+]
+],
+"Class 12|Accountancy – Accountancy Part 2 – Company Accounts & Analysis": [
+[
+"leac2",
+6
+]
+],
+"Class 12|Biology – Biology": [
+[
+"lebo1",
+13
+]
+],
+"Class 12|Business Studies – Business Studies": [
+[
+"lebs1",
+8
+],
+[
+"lebs2",
+3
+]
+],
+"Class 12|Chemistry – Chemistry Part 1 & 2": [
+[
+"lech1",
+5
+],
+[
+"lech2",
+5
+]
+],
+"Class 12|Computer Science – Computer Science": [
+[
+"lecs1",
+13
+]
+],
+"Class 12|Economics – Introductory Macroeconomics": [
+[
+"leec1",
+6
+]
+],
+"Class 12|Economics – Introductory Microeconomics": [
+[
+"leec2",
+5
+]
+],
+"Class 12|English Core – Flamingo (Poems)": [
+[
+"lefl1",
+13
+]
+],
+"Class 12|English Core – Flamingo (Prose)": [
+[
+"lefl1",
+13
+]
+],
+"Class 12|English Core – Vistas (Supplementary)": [
+[
+"levt1",
+6
+]
+],
+"Class 12|Geography – Fundamentals of Human Geography": [
+[
+"legy1",
+8
+]
+],
+"Class 12|Geography – India – People and Economy": [
+[
+"legy2",
+9
+]
+],
+"Class 12|Hindi Core – Aroh Bhag 2": [
+[
+"lhar1",
+15
+]
+],
+"Class 12|Hindi Core – Vitan Bhag 2": [
+[
+"lhvt1",
+3
+]
+],
+"Class 12|History – Themes in Indian History Part I": [
+[
+"lehs1",
+4
+]
+],
+"Class 12|History – Themes in Indian History Part II": [
+[
+"lehs2",
+4
+]
+],
+"Class 12|History – Themes in Indian History Part III": [
+[
+"lehs3",
+4
+]
+],
+"Class 12|Mathematics – Mathematics": [
+[
+"lemh1",
+6
+],
+[
+"lemh2",
+7
+]
+],
+"Class 12|Physics – Physics Part 1 & 2": [
+[
+"leph1",
+8
+],
+[
+"leph2",
+6
+]
+],
+"Class 12|Political Science – Contemporary World Politics": [
+[
+"leps1",
+7
+]
+],
+"Class 12|Political Science – Politics in India since Independence": [
+[
+"leps2",
+8
+]
+],
+"Class 12|Psychology – Psychology": [
+[
+"lepy1",
+7
+]
+],
+"Class 12|Sociology – Indian Society": [
+[
+"lesy1",
+7
+]
+],
+"Class 12|Sociology – Social Change and Development in India": [
+[
+"lesy2",
+8
+]
+]
+}

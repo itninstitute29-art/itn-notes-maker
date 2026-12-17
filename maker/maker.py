@@ -1,0 +1,495 @@
+"""ITN notes maker: chapter notes (English + Hindi copy), Easy/Medium/Hard worksheets and a hidden question bank.
+
+Work split (to keep the Claude bill small):
+  Python (free)  : finds the official NCERT chapter PDF, takes its text out (free Tesseract OCR for old Hindi fonts),
+                   checks the notes for copied text, checks maths answers, makes the PDFs with the ITN template and logo,
+                   uploads them and adds notes, worksheets and the hidden bank to the app.
+  Claude API     : only reads one chapter's text and writes. Batch API (half price), one chapter per request,
+                   never a whole book.
+
+Rounds per run:  1) notes + worksheets for every waiting chapter (one batch)   2) rewrites for failed checks
+                 3) Hindi copy of the English notes (one batch)                4) PDFs + upload + register
+State lives in chapters.csv (one line per chapter), so a stopped run carries on where it stopped.
+Problems go to errors.csv.
+
+Env:
+  ANTHROPIC_API_KEY, PIPELINE_TOKEN   secrets
+  CHAPTER_IDS    comma-separated chapter ids to do (test runs)
+  SPREAD         or: this many new chapters (the next empty chapter of every subject, taking turns)
+  CLAUDE_MODEL   default claude-haiku-5-5
+  MAX_WAIT_MIN   longest wait for one batch (default 300)
+  NOTES_EMAIL    optional, printed on the PDF cover/footer
+"""
+import ast, csv, json, operator, os, re, subprocess, sys, time
+from pathlib import Path
+
+import anthropic
+
+import lib
+from lib import CACHE, OUT, PROMPT, TRANSLATE, clean, check, find_source, fn_json, own_language, register, render, slugify, upload
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+STATE = ROOT / "chapters.csv"
+ERRORS = ROOT / "errors.csv"
+WORK = OUT / "work"
+MODEL = os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5").strip() or "claude-haiku-5-5"
+MAX_WAIT = float(os.environ.get("MAX_WAIT_MIN", "300") or 300)
+MAX_TRIES = 3
+# Haiku 5.5 list price per million tokens; the Batch API charges half.
+PRICE_IN, PRICE_OUT, PRICE_CACHE_READ = 0.10, 0.50, 0.01
+BATCH = 0.5
+FIELDS = ["chapter_id", "lvl", "subject", "chapter", "status", "tries", "notes_batch", "hindi_batch",
+          "in_tokens", "out_tokens", "cost_usd", "detail", "updated"]
+client = anthropic.Anthropic()
+
+COPY_RULE = """
+COPYRIGHT (very important)
+- The chapter text below is only for you to read. Write every sentence in your own words.
+- Never copy a sentence, a line of a poem, a passage of a story or a textbook question word for word.
+  Rewrite the textbook questions in your own words too, keeping their meaning.
+- Never use more than 6 words in a row from the chapter text (names, terms and formulas are fine)."""
+
+SYSTEM = "You write original study notes and practice questions for ITN Institute's learning app for Indian students. " \
+         "You never copy textbook text; you explain it in your own simple words."
+
+WS_PROMPT = """Make practice questions for this chapter for ITN Institute's app.
+
+Course: {course}
+Subject / book: {subject}
+Chapter: {chapter}
+Language: {language}
+
+Write:
+- easy: 10 multiple-choice questions (direct facts and meanings)
+- medium: 10 multiple-choice questions (understanding, simple application)
+- hard: 10 multiple-choice questions (thinking, application, numericals where the chapter has them)
+- bank: 12 more multiple-choice questions, different from all the above, each with its level
+
+Every question has exactly 4 options and one correct answer (answer = 0, 1, 2 or 3). Spread the correct answers over all
+four positions. "why" explains the answer in one or two simple sentences.
+q_hi, options_hi and why_hi are the same in simple Hindi (Devanagari; NCERT Hindi-medium terms, English term once in brackets
+for science words). {hindi_note}
+calc: if the correct answer is a number worked out by arithmetic, write the arithmetic as a plain Python expression whose
+value is that number (for example "(45 - 15) * 2" or "3.5 * 4"); otherwise write "".
+Facts must be correct and come from this chapter. Never copy sentences or questions word for word from the chapter text.
+
+CHAPTER TEXT (for reference only):
+{text}"""
+
+Q_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "q": {"type": "string"}, "options": {"type": "array", "items": {"type": "string"}},
+        "answer": {"type": "integer"}, "why": {"type": "string"},
+        "q_hi": {"type": "string"}, "options_hi": {"type": "array", "items": {"type": "string"}},
+        "why_hi": {"type": "string"}, "calc": {"type": "string"},
+    },
+    "required": ["q", "options", "answer", "why", "q_hi", "options_hi", "why_hi", "calc"],
+    "additionalProperties": False,
+}
+BANK_Q = json.loads(json.dumps(Q_SCHEMA))
+BANK_Q["properties"]["level"] = {"type": "string", "enum": ["easy", "medium", "hard"]}
+BANK_Q["required"].append("level")
+WS_SCHEMA = {
+    "type": "object",
+    "properties": {"easy": {"type": "array", "items": Q_SCHEMA}, "medium": {"type": "array", "items": Q_SCHEMA},
+                   "hard": {"type": "array", "items": Q_SCHEMA}, "bank": {"type": "array", "items": BANK_Q}},
+    "required": ["easy", "medium", "hard", "bank"],
+    "additionalProperties": False,
+}
+LEVELS = [("easy", "Easy", 1), ("medium", "Medium", 2), ("hard", "Hard", 3)]
+
+
+# ---------- state ----------
+def load_state():
+    if not STATE.exists(): return {}
+    with open(STATE, newline="") as f:
+        return {r["chapter_id"]: r for r in csv.DictReader(f)}
+
+
+def save_state(state):
+    with open(STATE, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w.writeheader()
+        for r in state.values():
+            w.writerow({k: r.get(k, "") for k in FIELDS})
+
+
+def set_row(state, cid, **kw):
+    r = state[cid]
+    r.update({k: str(v) for k, v in kw.items()})
+    r["updated"] = time.strftime("%Y-%m-%d %H:%M")
+    save_state(state)
+
+
+def error(row, step, msg):
+    new = not ERRORS.exists()
+    with open(ERRORS, "a", newline="") as f:
+        w = csv.writer(f)
+        if new: w.writerow(["time", "chapter_id", "lvl", "subject", "chapter", "step", "error"])
+        w.writerow([time.strftime("%Y-%m-%d %H:%M"), row["chapter_id"], row["lvl"], row["subject"], row["chapter"], step, str(msg)[:500]])
+
+
+def add_usage(state, cid, usage):
+    r = state[cid]
+    tin = (usage.input_tokens or 0) + (usage.cache_creation_input_tokens or 0)
+    tread = usage.cache_read_input_tokens or 0
+    tout = usage.output_tokens or 0
+    cost = BATCH * (tin * PRICE_IN + tread * PRICE_CACHE_READ + tout * PRICE_OUT) / 1e6
+    set_row(state, cid, in_tokens=int(r.get("in_tokens") or 0) + tin + tread, out_tokens=int(r.get("out_tokens") or 0) + tout,
+            cost_usd=f"{float(r.get('cost_usd') or 0) + cost:.5f}")
+
+
+# ---------- chapter text (Python, free) ----------
+def devanagari(s):
+    return len(re.findall(r"[\u0900-\u097f]", s))
+
+
+def chapter_text(ch):
+    """(source url, text) of the official NCERT chapter, or (None, reason)."""
+    if "(ICSE)" in ch["lvl"] or not ch["lvl"].startswith("Class "):
+        return None, "no free official textbook for this course (not NCERT)"
+    url, pdf = find_source(ch)
+    if not pdf:
+        return None, "official NCERT chapter PDF not found"
+    path = CACHE / url.rsplit("/", 1)[1]
+    text = subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True).stdout
+    hindi = own_language(ch)
+    garbled = hindi and devanagari(text) < 300
+    if garbled or len(text.split()) < 150:  # old Hindi font or a scanned book: free OCR
+        img = WORK / f"ocr-{ch['chapter_id'][:8]}"
+        img.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["pdftoppm", "-r", "200", "-png", str(path), str(img / "p")], check=True)
+        parts = []
+        for p in sorted(img.glob("p*.png")):
+            parts.append(subprocess.run(["tesseract", str(p), "-", "-l", "hin+eng" if hindi else "eng"],
+                                        capture_output=True, text=True).stdout)
+        text = "\n".join(parts)
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r"\n\s*\n+", "\n\n", text).strip()
+    if len(text.split()) < 150:
+        return None, "could not read the chapter text"
+    return url, text[:120000]
+
+
+# ---------- checks (Python, free) ----------
+def words(s):
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = re.sub(r"([\u0900-\u0903\u093a-\u094f\u0955-\u0957])\1+", r"\1", s.lower())
+    return re.findall(r"[a-z0-9\u0900-\u097f]+", s)
+
+
+def copied(notes_html, source, n=9):
+    """Runs of n or more words that appear in the same order in the source chapter."""
+    src = words(source)
+    grams = {tuple(src[i:i + n]) for i in range(len(src) - n + 1)}
+    w = words(notes_html)
+    hits, i = [], 0
+    while i <= len(w) - n:
+        g = tuple(w[i:i + n])
+        if g in grams and sum(x.isdigit() for x in g) <= n // 2:
+            hits.append(" ".join(g))
+            i += n
+        else:
+            i += 1
+    return hits
+
+
+OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,
+       ast.FloorDiv: operator.floordiv, ast.Mod: operator.mod, ast.Pow: operator.pow, ast.USub: operator.neg, ast.UAdd: operator.pos}
+
+
+def calc(expr):
+    def ev(n):
+        if isinstance(n, ast.Expression): return ev(n.body)
+        if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)): return n.value
+        if isinstance(n, ast.BinOp) and type(n.op) in OPS:
+            a, b = ev(n.left), ev(n.right)
+            if isinstance(n.op, ast.Pow) and abs(b) > 10: raise ValueError("power too big")
+            return OPS[type(n.op)](a, b)
+        if isinstance(n, ast.UnaryOp) and type(n.op) in OPS: return OPS[type(n.op)](ev(n.operand))
+        raise ValueError("not plain arithmetic")
+    return ev(ast.parse(expr.replace("×", "*").replace("÷", "/").replace("^", "**"), mode="eval"))
+
+
+def maths_ok(q):
+    """True / False for a numeric answer, None if there is nothing to check."""
+    expr = (q.get("calc") or "").strip()
+    if not expr: return None
+    try:
+        want = float(calc(expr))
+    except Exception:
+        return False
+    m = re.search(r"−?-?\d[\d,]*(?:\.\d+)?", q["options"][q["answer"]])
+    if not m: return False
+    got = float(m.group(0).replace(",", "").replace("−", "-"))
+    return abs(got - want) <= max(0.01, abs(want) * 1e-4)
+
+
+def check_ws(ws):
+    """(questions per level, bank, number of maths answers that did not match)."""
+    bad = 0
+    out = {}
+    for key, _, _ in LEVELS:
+        good = []
+        for q in ws.get(key, []):
+            if len(q.get("options", [])) != 4 or not 0 <= int(q.get("answer", -1)) <= 3: continue
+            ok = maths_ok(q)
+            if ok is False:
+                bad += 1
+                q["needs_review"] = True
+            good.append(q)
+        out[key] = good
+    bank = []
+    for q in ws.get("bank", []):
+        if len(q.get("options", [])) != 4 or not 0 <= int(q.get("answer", -1)) <= 3: continue
+        if maths_ok(q) is False:
+            q["needs_review"] = True
+            bad += 1
+        bank.append(q)
+    return out, bank, bad
+
+
+# ---------- Claude Batch API ----------
+def notes_request(ch, text, fix=""):
+    hindi = own_language(ch)
+    lang = "Hindi (Devanagari script; write the headings in Hindi too)" if hindi else "English (simple English)"
+    kicker = f"ITN Notes · {ch['lvl']} · {ch['subject']}"
+    source = ("The official NCERT textbook chapter (from ncert.nic.in) is given as plain text at the end, only for reference. "
+              "Figures are missing from it and some lines may be broken. Base the notes ONLY on this chapter: its topics, terms, "
+              "examples, activities and all its end-of-chapter questions. Do not add topics from other chapters. "
+              f"If the text is clearly NOT the chapter \"{ch['chapter']}\", output only the word WRONG_SOURCE.")
+    p = PROMPT
+    for k, v in {"course": ch["course"], "subject": ch["subject"], "chapter": ch["chapter"], "language": lang,
+                 "kicker": kicker, "source": source}.items():
+        p = p.replace("{" + k + "}", v)
+    p += "\n" + COPY_RULE
+    if fix:
+        p += "\n\nYOUR LAST TRY WAS NOT ACCEPTED: " + fix + "\nWrite the notes again and fix this."
+    p += "\n\nCHAPTER TEXT (reference only, do not copy):\n" + text
+    return {"model": MODEL, "max_tokens": 40000, "output_config": {"effort": "medium"},
+            "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
+            "messages": [{"role": "user", "content": p}]}
+
+
+def ws_request(ch, text):
+    hindi = own_language(ch)
+    p = WS_PROMPT.format(course=ch["course"], subject=ch["subject"], chapter=ch["chapter"],
+                         language="Hindi" if hindi else "English",
+                         hindi_note="This is a Hindi-medium subject: write q, options and why in Hindi as well." if hindi else "",
+                         text=text)
+    return {"model": MODEL, "max_tokens": 32000, "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": WS_SCHEMA}},
+            "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
+            "messages": [{"role": "user", "content": p}]}
+
+
+def hindi_request(ch, html):
+    p = TRANSLATE.replace("{course}", ch["lvl"]).replace("{subject}", ch["subject"]).replace("{html}", html)
+    return {"model": MODEL, "max_tokens": 64000, "output_config": {"effort": "low"},
+            "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
+            "messages": [{"role": "user", "content": p}]}
+
+
+def run_batch(reqs):
+    """reqs: {custom_id: params}. Returns (batch id, {custom_id: message or error text})."""
+    b = client.messages.batches.create(requests=[{"custom_id": k, "params": v} for k, v in reqs.items()])
+    print(f"  batch {b.id}: {len(reqs)} requests sent", flush=True)
+    return b.id, wait_batch(b.id)
+
+
+def wait_batch(bid):
+    start = time.time()
+    while True:
+        b = client.messages.batches.retrieve(bid)
+        if b.processing_status == "ended": break
+        if (time.time() - start) / 60 > MAX_WAIT:
+            raise TimeoutError(f"batch {bid} still running; the next run picks it up")
+        time.sleep(60)
+    out = {}
+    for r in client.messages.batches.results(bid):
+        out[r.custom_id] = r.result.message if r.result.type == "succeeded" else f"{r.result.type}: {getattr(r.result, 'error', '')}"
+    print(f"  batch {bid} done in {int(time.time() - start)}s", flush=True)
+    return out
+
+
+def text_of(msg):
+    if msg.stop_reason == "refusal": raise RuntimeError("Claude declined this chapter")
+    if msg.stop_reason == "max_tokens": raise RuntimeError("answer was cut off (too long)")
+    return "".join(b.text for b in msg.content if b.type == "text")
+
+
+# ---------- one run ----------
+def main():
+    if len(lib.TOKEN) < 16: sys.exit("PIPELINE_TOKEN is missing")
+    WORK.mkdir(parents=True, exist_ok=True)
+    state = load_state()
+
+    ids = [x.strip() for x in os.environ.get("CHAPTER_IDS", "").split(",") if x.strip()]
+    spread = int(os.environ.get("SPREAD", "0") or 0)
+    rows = fn_json({"action": "chapters", "chapter_ids": ids})["chapters"] if ids else []
+    if spread > 0:
+        rows += fn_json({"action": "chapters", "spread": spread})["chapters"]
+    waiting = [r["chapter_id"] for r in state.values() if r["status"] not in ("done", "failed", "no_source", "needs_review")]
+    if waiting:
+        rows += fn_json({"action": "chapters", "chapter_ids": waiting})["chapters"]
+    groups = {}
+    for r in rows:
+        groups.setdefault((r["lvl"], r["subj"], r["chapter"]), {})[r["chapter_id"]] = r
+    groups = {min(m): list(m.values()) for m in groups.values()}  # key: first chapter id of the group
+    for cid, members in groups.items():
+        ch = next(m for m in members if m["chapter_id"] == cid)
+        if cid not in state:
+            state[cid] = {"chapter_id": cid, "lvl": ch["lvl"], "subject": ch["subject"], "chapter": ch["chapter"],
+                          "status": "new", "tries": "0"}
+    save_state(state)
+    todo = [cid for cid in groups if state[cid]["status"] not in ("done", "failed", "no_source", "needs_review")]
+    print(f"{len(todo)} chapter(s) to make with {MODEL}", flush=True)
+    if not todo: return
+
+    first = {cid: next(m for m in groups[cid] if m["chapter_id"] == cid) for cid in todo}
+    text, en, ws = {}, {}, {}
+
+    # 1) chapter text
+    for cid in todo:
+        ch = first[cid]
+        try:
+            url, t = chapter_text(ch)
+        except Exception as e:
+            url, t = None, f"reading the chapter failed: {e}"
+        if not url:
+            set_row(state, cid, status="no_source", detail=t)
+            error(state[cid], "source", t)
+            continue
+        text[cid] = t
+        print(f"  source ok: {ch['chapter']} ({len(t.split())} words) {url}", flush=True)
+
+    # 2) notes + worksheets, with rewrites when a check fails
+    fix = {}
+    for round_no in range(MAX_TRIES):
+        need = [cid for cid in text if cid not in en and state[cid]["status"] != "failed"]
+        if not need: break
+        reqs = {}
+        for cid in need:
+            reqs[f"n-{cid}"] = notes_request(first[cid], text[cid], fix.get(cid, ""))
+            if cid not in ws:
+                reqs[f"w-{cid}"] = ws_request(first[cid], text[cid])
+            set_row(state, cid, status="notes_sent", tries=int(state[cid].get("tries") or 0) + 1)
+        bid, res = run_batch(reqs)
+        for cid in need:
+            set_row(state, cid, notes_batch=bid)
+            ch = first[cid]
+            m = res.get(f"w-{cid}")
+            if m is not None and cid not in ws:
+                try:
+                    if isinstance(m, str): raise RuntimeError(m)
+                    add_usage(state, cid, m.usage)
+                    ws[cid] = json.loads(text_of(m))
+                except Exception as e:
+                    error(state[cid], "worksheet", e)
+            m = res.get(f"n-{cid}")
+            try:
+                if isinstance(m, str) or m is None: raise RuntimeError(m or "no answer")
+                add_usage(state, cid, m.usage)
+                html = clean(text_of(m))
+                why = check(html, ch, last_try=round_no == MAX_TRIES - 1)
+                hits = copied(html, text[cid])
+                if hits:
+                    why.append(f"{len(hits)} phrase(s) copied from the book, e.g. \"{hits[0]}\"")
+                if why:
+                    fix[cid] = "; ".join(why)
+                    print(f"  ✗ {ch['chapter']}: {fix[cid]}", flush=True)
+                    error(state[cid], f"notes try {round_no + 1}", fix[cid])
+                    if "different chapter" in why[0] or round_no == MAX_TRIES - 1:
+                        set_row(state, cid, status="failed", detail=fix[cid])
+                    continue
+                en[cid] = html
+                (WORK / f"{cid}.en.html").write_text(html)
+                set_row(state, cid, status="notes_ok", detail="")
+                print(f"  ✓ notes: {ch['chapter']}", flush=True)
+            except Exception as e:
+                fix[cid] = str(e)
+                error(state[cid], f"notes try {round_no + 1}", e)
+                if round_no == MAX_TRIES - 1: set_row(state, cid, status="failed", detail=str(e)[:200])
+
+    # 3) Hindi copy (one translation of the English notes)
+    hi = {}
+    need = [cid for cid in en if not own_language(first[cid])]
+    if need:
+        bid, res = run_batch({f"h-{cid}": hindi_request(first[cid], en[cid]) for cid in need})
+        for cid in need:
+            set_row(state, cid, hindi_batch=bid)
+            m = res.get(f"h-{cid}")
+            try:
+                if isinstance(m, str) or m is None: raise RuntimeError(m or "no answer")
+                add_usage(state, cid, m.usage)
+                h = clean(text_of(m))
+                bad = check(h, first[cid], hindi_copy=True, want_q=en[cid].count('class="q"'))
+                if bad: raise RuntimeError(", ".join(bad))
+                hi[cid] = h
+            except Exception as e:
+                error(state[cid], "hindi copy", e)
+
+    # 4) PDFs + upload + register (notes, worksheets, hidden bank)
+    for cid in en:
+        ch, members = first[cid], groups[cid]
+        try:
+            name = f"itn-{slugify(ch['lvl'])[:30]}-{slugify(ch['chapter'])}-{cid[:8]}"
+            path = f"materials/{ch['course_id']}/{name}.pdf"
+            title = f"{ch['lvl']} · {ch['chapter']}"
+            if len(title) > 90: title = title[:87] + "…"
+            pdf_en, n = render(en[cid], name, title, "hi" if own_language(ch) else "en")
+            upload(pdf_en, path)
+            en_ids = [m["material_id"] or register(topic_id=m["topic_id"], course_id=m["course_id"],
+                                                   title=f"{m['chapter']} — Complete Notes", file_path=path,
+                                                   is_free=int(m["rank_in_subject"]) <= 2) for m in members]
+            detail = f"{n} pages, {en[cid].count('<svg')} diagrams"
+            if cid in hi:
+                h1 = re.search(r"<h1>(.*?)</h1>", hi[cid], flags=re.S)
+                hi_title = re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else ch["chapter"]
+                pdf_hi, nh = render(hi[cid], name + "-hi", title, "hi")
+                hpath = path[:-4] + "-hi.pdf"
+                upload(pdf_hi, hpath)
+                for eid in en_ids:
+                    register(hindi_of=eid, title=f"{hi_title[:150]} — पूरे नोट्स", file_path=hpath)
+                detail += f" + Hindi {nh} pages"
+            status = "done"
+            if cid in ws:
+                levels, bank, bad = check_ws(ws[cid])
+                publish = bad == 0
+                if not publish: status = "needs_review"
+                for m in members:
+                    for key, label, no in LEVELS:
+                        if len(levels[key]) < 5: continue
+                        r = fn_json({"action": "worksheet", "course_id": m["course_id"], "chapter_id": m["chapter_id"],
+                                     "title": f"{m['chapter']} — Worksheet ({label})", "level_no": no,
+                                     "description": f"{label} level · {m['subject']}", "is_free": int(m["rank_in_subject"]) <= 2,
+                                     "publish": publish, "questions": levels[key]})
+                        if not r.get("ok"): raise RuntimeError(f"worksheet: {r}")
+                    if bank:
+                        fn_json({"action": "bank", "chapter_id": m["chapter_id"], "questions": bank})
+                detail += f", worksheets {'/'.join(str(len(levels[k])) for k, _, _ in LEVELS)}, bank {len(bank)}"
+                if bad: detail += f", {bad} maths answer(s) to check (worksheets kept hidden)"
+            else:
+                detail += ", worksheets missing"
+                status = "needs_review"
+            set_row(state, cid, status=status, detail=detail)
+            print(f"  ✓ live: {ch['chapter']} — {detail}", flush=True)
+        except Exception as e:
+            set_row(state, cid, status="failed", detail=str(e)[:200])
+            error(state[cid], "pdf/upload", e)
+            print(f"  ✗ {ch['chapter']}: {e}", flush=True)
+
+    # summary with the real token bill
+    made = [r for r in state.values() if r.get("cost_usd")]
+    if made:
+        tin = sum(int(r["in_tokens"] or 0) for r in made)
+        tout = sum(int(r["out_tokens"] or 0) for r in made)
+        cost = sum(float(r["cost_usd"]) for r in made)
+        per = cost / len(made)
+        print(f"\nTOKENS: {len(made)} chapter(s), input {tin:,}, output {tout:,}, cost ${cost:.4f} (Batch price)")
+        print(f"PER CHAPTER: ${per:.4f}  →  2,133 chapters ≈ ${per * 2133:.0f}  ·  8,500 chapters ≈ ${per * 8500:.0f}")
+
+
+if __name__ == "__main__":
+    main()
