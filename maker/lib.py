@@ -343,11 +343,29 @@ def render(html, name, title, lang):
     return pdf, n
 
 
+SIZES = [0, 0, 0]  # files, bytes before, bytes after compression
+
+
+def compress(pdf):
+    """Smaller PDF with Ghostscript (same pages); keeps the original if that is not smaller."""
+    out = pdf.with_name(pdf.stem + ".small.pdf")
+    r = subprocess.run(["gs", "-q", "-dNOPAUSE", "-dBATCH", "-dSAFER", "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.5",
+                        "-dPDFSETTINGS=/ebook", "-dDetectDuplicateImages=true", "-dCompressFonts=true", "-dSubsetFonts=true",
+                        f"-sOutputFile={out}", str(pdf)], capture_output=True, text=True)
+    if r.returncode == 0 and out.exists() and 0 < out.stat().st_size < pdf.stat().st_size and pages(out) == pages(pdf):
+        return out
+    return pdf
+
+
 def upload(pdf, path):
-    up = http(f"{FN}?action=upload&path={urllib.request.quote(path)}", pdf.read_bytes(),
+    """Compresses the PDF and stores it (in Backblaze B2). Returns the file_path to register."""
+    small = compress(pdf)
+    SIZES[0] += 1; SIZES[1] += pdf.stat().st_size; SIZES[2] += small.stat().st_size
+    up = http(f"{FN}?action=upload&path={urllib.request.quote(path)}", small.read_bytes(),
               {"Content-Type": "application/pdf", "x-pipeline-token": TOKEN})
     if not up.get("ok"):
         raise RuntimeError(f"upload failed: {up}")
+    return up.get("path") or path
 
 
 def register(**kw):

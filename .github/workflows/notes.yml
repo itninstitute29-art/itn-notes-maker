@@ -33,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install fonts, PDF and OCR tools
-        run: sudo apt-get update -q && sudo apt-get install -yq fonts-noto-core fonts-dejavu-core poppler-utils tesseract-ocr tesseract-ocr-hin
+        run: sudo apt-get update -q && sudo apt-get install -yq fonts-noto-core fonts-dejavu-core poppler-utils ghostscript tesseract-ocr tesseract-ocr-hin
       - uses: actions/setup-node@v4
         with:
           node-version: 22

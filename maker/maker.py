@@ -578,7 +578,8 @@ def main():
             title = f"{ch['lvl']} · {ch['chapter']}"
             if len(title) > 90: title = title[:87] + "…"
             pdf_en, n = render(en[cid], name, title, "hi" if own_language(ch) else "en")
-            upload(pdf_en, path)
+            key = path
+            path = upload(pdf_en, key)
             en_ids = [m["material_id"] or register(topic_id=m["topic_id"], course_id=m["course_id"],
                                                    title=f"{m['chapter']} — Complete Notes", file_path=path,
                                                    is_free=int(m["rank_in_subject"]) <= 2) for m in members]
@@ -587,8 +588,8 @@ def main():
                 h1 = re.search(r"<h1>(.*?)</h1>", hi[cid], flags=re.S)
                 hi_title = re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else ch["chapter"]
                 pdf_hi, nh = render(hi[cid], name + "-hi", title, "hi")
-                hpath = path[:-4] + "-hi.pdf"
-                upload(pdf_hi, hpath)
+                hpath = key[:-4] + "-hi.pdf"
+                hpath = upload(pdf_hi, hpath)
                 for eid in en_ids:
                     register(hindi_of=eid, title=f"{hi_title[:150]} — पूरे नोट्स", file_path=hpath)
                 detail += f" + Hindi {nh} pages"
@@ -627,6 +628,9 @@ def main():
         cost = sum(float(r["cost_usd"]) for r in made)
         per = cost / len(made)
         print(f"\nTOKENS: {len(made)} chapter(s), input {tin:,}, output {tout:,}, cost ${cost:.4f} (Batch price)")
+        if lib.SIZES[0]:
+            print(f"PDF SIZE: {lib.SIZES[0]} file(s), {lib.SIZES[1] / 1e6:.1f} MB made, {lib.SIZES[2] / 1e6:.1f} MB stored "
+                  f"(avg {lib.SIZES[2] / lib.SIZES[0] / 1024:.0f} KB)")
         for k, (n, i, o) in KIND.items():
             print(f"  {k}: {n} request(s), input {i:,}, output {o:,} (avg out {o // max(n, 1):,})")
         print(f"PER CHAPTER: ${per:.4f}  →  10,771 chapters ≈ ${per * 10771:.0f}")
