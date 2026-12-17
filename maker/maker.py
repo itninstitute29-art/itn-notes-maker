@@ -30,8 +30,14 @@ from lib import CACHE, OUT, PROMPT, TRANSLATE, clean, check, find_source, fn_jso
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-STATE = ROOT / "chapters.csv"
-ERRORS = ROOT / "errors.csv"
+SHARD = int(os.environ.get("SHARD", "0") or 0)
+SHARDS = max(1, int(os.environ.get("SHARDS", "1") or 1))
+MAX_USD = float(os.environ.get("MAX_USD", "95") or 95)        # all runs together stop here
+PER_CHAPTER_USD = 0.0095                                         # measured: ~$0.009-0.012 a chapter
+STATE_DIR = ROOT / "state"
+STATE = STATE_DIR / f"s{SHARD}.csv"
+ERRORS = STATE_DIR / f"errors-s{SHARD}.csv"
+OLD_FILES = [ROOT / "chapters.csv"]
 WORK = OUT / "work"
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5").strip() or "claude-haiku-5-5"
 MAX_WAIT = float(os.environ.get("MAX_WAIT_MIN", "300") or 300)
@@ -66,7 +72,6 @@ Write:
 - easy: 10 multiple-choice questions (direct facts and meanings)
 - medium: 10 multiple-choice questions (understanding, simple application)
 - hard: 10 multiple-choice questions (thinking, application, numericals where the chapter has them)
-- bank: 12 more multiple-choice questions, different from all the above, each with its level
 
 Every question has exactly 4 options and one correct answer (answer = 0, 1, 2 or 3). Spread the correct answers over all
 four positions. "why" explains the answer in one or two simple sentences.
@@ -75,8 +80,6 @@ for science words). {hindi_note}
 calc: if the correct answer is a number worked out by arithmetic, write the arithmetic as a plain Python expression whose
 value is that number (for example "(45 - 15) * 2" or "3.5 * 4"); otherwise write "".
 Facts must be correct and come from this chapter. Never copy sentences or questions word for word from the chapter text.
-
-CHAPTER TEXT (for reference only):
 {text}"""
 
 Q_SCHEMA = {
@@ -96,18 +99,29 @@ BANK_Q["required"].append("level")
 WS_SCHEMA = {
     "type": "object",
     "properties": {"easy": {"type": "array", "items": Q_SCHEMA}, "medium": {"type": "array", "items": Q_SCHEMA},
-                   "hard": {"type": "array", "items": Q_SCHEMA}, "bank": {"type": "array", "items": BANK_Q}},
-    "required": ["easy", "medium", "hard", "bank"],
+                   "hard": {"type": "array", "items": Q_SCHEMA}},
+    "required": ["easy", "medium", "hard"],
     "additionalProperties": False,
 }
 LEVELS = [("easy", "Easy", 1), ("medium", "Medium", 2), ("hard", "Hard", 3)]
 
 
 # ---------- state ----------
+def read_csv(p):
+    if not p.exists(): return []
+    with open(p, newline="") as f:
+        return list(csv.DictReader(f))
+
+
 def load_state():
-    if not STATE.exists(): return {}
-    with open(STATE, newline="") as f:
-        return {r["chapter_id"]: r for r in csv.DictReader(f)}
+    """(own rows, every row of every job). Each job writes only its own file, so jobs never clash."""
+    STATE_DIR.mkdir(exist_ok=True)
+    every = {}
+    for p in OLD_FILES + sorted(STATE_DIR.glob("s*.csv")):
+        for r in read_csv(p):
+            every[r["chapter_id"]] = r
+    own = {r["chapter_id"]: r for r in read_csv(STATE)}
+    return own, every
 
 
 def save_state(state):
@@ -259,11 +273,32 @@ def check_ws(ws):
 
 
 # ---------- Claude Batch API ----------
+# Courses studied in English: no Hindi copy, worksheets without Hindi (owner's choice, saves ~40% there)
+NO_HINDI_CATS = ("MBBS", "BDS (Dental)", "Pharmacy (DPharm, BPharm)", "Physiotherapy (BPT)",
+                 "Computer Science Engineering", "Civil Engineering", "Mechanical Engineering", "Electrical Engineering",
+                 "Electronics & Communication", "Chemical Engineering", "Engineering First Year", "GATE & Engineering Services",
+                 "CA (Chartered Accountancy)", "CS & CMA", "MBA", "Hotel Management & Tourism", "Foreign Languages",
+                 "Computer Basics & MS Office", "Python Programming", "C, C++ & Java", "Web Development",
+                 "Data Science & Excel Analytics", "Artificial Intelligence & Machine Learning", "Cyber Security & Safe Internet",
+                 "Tally & Accounting Software", "Digital Marketing", "App Development")
+
+
+def no_hindi(ch):
+    return ch.get("category", "") in NO_HINDI_CATS
+
+
 def notes_request(ch, text, fix=""):
     hindi = own_language(ch)
     lang = "Hindi (Devanagari script; write the headings in Hindi too)" if hindi else "English (simple English)"
     kicker = f"ITN Notes · {ch['lvl']} · {ch['subject']}"
-    source = ("The official NCERT textbook chapter (from ncert.nic.in) is given as plain text at the end, only for reference. "
+    if not text:
+        source = (f"There is no textbook text for this chapter. Write the notes from the standard syllabus of this course "
+                  f"({ch['course']}): explain the topics a student of this course must know for the chapter \"{ch['chapter']}\", "
+                  "accurately and in your own words, with worked examples and questions of the kind asked in its exams. "
+                  "Only write facts you are sure of; leave out anything you are not sure about. Do not name or quote any "
+                  "private publisher's book.")
+    else:
+      source = ("The official NCERT textbook chapter (from ncert.nic.in) is given as plain text at the end, only for reference. "
               "Figures are missing from it and some lines may be broken. Base the notes ONLY on this chapter: its topics, terms, "
               "examples, activities and all its end-of-chapter questions. Do not add topics from other chapters. "
               f"If the text is clearly NOT the chapter \"{ch['chapter']}\", output only the word WRONG_SOURCE.")
@@ -274,7 +309,8 @@ def notes_request(ch, text, fix=""):
     p += "\n" + COPY_RULE
     if fix:
         p += "\n\nYOUR LAST TRY WAS NOT ACCEPTED: " + fix + "\nWrite the notes again and fix this."
-    p += "\n\nCHAPTER TEXT (reference only, do not copy):\n" + text
+    if text:
+        p += "\n\nCHAPTER TEXT (reference only, do not copy):\n" + text
     return {"model": MODEL, "max_tokens": 40000, "thinking": {"type": "disabled"}, "output_config": {"effort": "low"},
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": p}]}
@@ -341,10 +377,13 @@ def apply_rewrite(html, nodes, marked, items):
 
 def ws_request(ch, text):
     hindi = own_language(ch)
+    note = "This is a Hindi-medium subject: write q, options and why in Hindi as well." if hindi else ""
+    if no_hindi(ch):
+        note = 'This course is studied in English: leave q_hi and why_hi as "" and options_hi as [].'
+    src = ("\nCHAPTER TEXT (for reference only):\n" + text) if text else \
+        f"\nThere is no textbook text: base the questions on the standard syllabus of {ch['course']} for this chapter."
     p = WS_PROMPT.format(course=ch["course"], subject=ch["subject"], chapter=ch["chapter"],
-                         language="Hindi" if hindi else "English",
-                         hindi_note="This is a Hindi-medium subject: write q, options and why in Hindi as well." if hindi else "",
-                         text=text)
+                         language="Hindi" if hindi else "English", hindi_note=note, text=src)
     return {"model": MODEL, "max_tokens": 32000, "thinking": {"type": "disabled"}, "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": WS_SCHEMA}},
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": p}]}
@@ -389,14 +428,31 @@ def text_of(msg):
 def main():
     if len(lib.TOKEN) < 16: sys.exit("PIPELINE_TOKEN is missing")
     WORK.mkdir(parents=True, exist_ok=True)
-    state = load_state()
+    state, every = load_state()
+    spent = sum(float(r.get("cost_usd") or 0) for r in every.values())
+    print(f"spent so far (all jobs): ${spent:.2f} of ${MAX_USD:.0f}", flush=True)
 
     ids = [x.strip() for x in os.environ.get("CHAPTER_IDS", "").split(",") if x.strip()]
+    if ids and SHARD != 0: return  # a test runs in the first job only
     spread = int(os.environ.get("SPREAD", "0") or 0)
+    if spread > 0:  # keep inside the money: this job's share of what is left
+        spread = min(spread, int(max(0.0, MAX_USD - spent) / PER_CHAPTER_USD / SHARDS))
+        if spread <= 0: print("money limit reached: nothing more to make", flush=True)
     rows = fn_json({"action": "chapters", "chapter_ids": ids})["chapters"] if ids else []
+    stop = ("done", "failed", "no_source", "needs_review")
     if spread > 0:
-        rows += fn_json({"action": "chapters", "spread": spread})["chapters"]
-    waiting = [r["chapter_id"] for r in state.values() if r["status"] not in ("done", "failed", "no_source", "needs_review")]
+        known = sum(1 for r in every.values() if r["status"] in stop)
+        got = fn_json({"action": "chapters", "spread": min(5000, (spread + known) * SHARDS)})["chapters"]
+        order = []
+        for r in got:
+            k = (r["lvl"], r["subj"], r["chapter"])
+            if k not in order: order.append(k)
+        cids = {}
+        for r in got: cids.setdefault((r["lvl"], r["subj"], r["chapter"]), []).append(r["chapter_id"])
+        order = [k for k in order if every.get(min(cids[k]), {}).get("status") not in stop]
+        mine = set(order[SHARD::SHARDS][:spread])  # every job takes its own share, so jobs never make the same chapter
+        rows += [r for r in got if (r["lvl"], r["subj"], r["chapter"]) in mine]
+    waiting = [r["chapter_id"] for r in state.values() if r["status"] not in stop]
     if waiting:
         rows += fn_json({"action": "chapters", "chapter_ids": waiting})["chapters"]
     groups = {}
@@ -406,11 +462,12 @@ def main():
     for cid, members in groups.items():
         ch = next(m for m in members if m["chapter_id"] == cid)
         if cid not in state:
-            state[cid] = {"chapter_id": cid, "lvl": ch["lvl"], "subject": ch["subject"], "chapter": ch["chapter"],
-                          "status": "new", "tries": "0"}
+            state[cid] = dict(every.get(cid) or {"chapter_id": cid, "lvl": ch["lvl"], "subject": ch["subject"],
+                                                  "chapter": ch["chapter"], "status": "new", "tries": "0"})
+            if ids: state[cid].update(status="new", tries="0")
     save_state(state)
-    todo = [cid for cid in groups if state[cid]["status"] not in ("done", "failed", "no_source", "needs_review")]
-    print(f"{len(todo)} chapter(s) to make with {MODEL}", flush=True)
+    todo = [cid for cid in groups if state[cid]["status"] not in stop]
+    print(f"{len(todo)} chapter(s) to make with {MODEL} (job {SHARD + 1} of {SHARDS})", flush=True)
     if not todo: return
 
     first = {cid: next(m for m in groups[cid] if m["chapter_id"] == cid) for cid in todo}
@@ -423,9 +480,9 @@ def main():
             url, t = chapter_text(ch)
         except Exception as e:
             url, t = None, f"reading the chapter failed: {e}"
-        if not url:
-            set_row(state, cid, status="no_source", detail=t)
-            error(state[cid], "source", t)
+        if not url:  # no free official book: notes from the course syllabus, in Claude's own words
+            text[cid] = ""
+            print(f"  syllabus: {ch['course']} · {ch['chapter']} ({t})", flush=True)
             continue
         text[cid] = t
         print(f"  source ok: {ch['chapter']} ({len(t.split())} words) {url}", flush=True)
@@ -480,7 +537,9 @@ def main():
                     fix[cid] = "; ".join(why)
                     print(f"  ✗ {ch['chapter']}: {fix[cid]}", flush=True)
                     error(state[cid], f"notes try {round_no + 1}", fix[cid])
-                    if "different chapter" in why[0] or round_no == MAX_TRIES - 1:
+                    if "different chapter" in why[0] and round_no < MAX_TRIES - 1:
+                        text[cid] = ""; fix.pop(cid, None); ws.pop(cid, None)  # wrong book page: use the syllabus instead
+                    elif round_no == MAX_TRIES - 1:
                         set_row(state, cid, status="failed", detail=fix[cid])
                     continue
                 en[cid] = html
@@ -494,7 +553,7 @@ def main():
 
     # 3) Hindi copy (one translation of the English notes)
     hi = {}
-    need = [cid for cid in en if not own_language(first[cid])]
+    need = [cid for cid in en if not own_language(first[cid]) and not no_hindi(first[cid])]
     if need:
         bid, res = run_batch({f"h-{cid}": hindi_request(first[cid], en[cid]) for cid in need})
         for cid in need:

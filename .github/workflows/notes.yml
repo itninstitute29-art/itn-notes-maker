@@ -2,14 +2,16 @@ name: Make notes
 # Notes (English + Hindi copy), Easy/Medium/Hard worksheets and the hidden question bank, with Claude Haiku (Batch API).
 # Run: Actions tab -> "Make notes" -> Run workflow.
 on:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours until the money limit is reached
   workflow_dispatch:
     inputs:
       chapter_ids:
         description: "Chapter ids (comma separated), for a test"
         default: ""
       spread:
-        description: "Or: how many new chapters"
-        default: "0"
+        description: "Or: how many new chapters per job (5 jobs run at once)"
+        default: "350"
       keep_pdfs:
         description: "Keep the made PDFs for 1 day (to check a test)"
         type: boolean
@@ -26,6 +28,10 @@ jobs:
   make:
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - name: Install fonts, PDF and OCR tools
@@ -47,21 +53,27 @@ jobs:
           PIPELINE_TOKEN: ${{ secrets.PIPELINE_TOKEN }}
           NOTES_EMAIL: ${{ vars.NOTES_EMAIL }}
           CHAPTER_IDS: ${{ github.event.inputs.chapter_ids }}
-          SPREAD: ${{ github.event.inputs.spread }}
+          SPREAD: ${{ github.event.inputs.chapter_ids != '' && '0' || github.event.inputs.spread || '350' }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: "5"
+          MAX_USD: "95"
           MAX_WAIT_MIN: "300"
         run: python3 maker.py
-      - name: Save chapters.csv and errors.csv
+      - name: Save progress (state/ files)
         if: always()
         run: |
           git config user.name "itn-notes-bot"
           git config user.email "itn-notes-bot@users.noreply.github.com"
-          git add chapters.csv errors.csv 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "Notes progress" && git pull --rebase -q && git push -q)
+          git add state 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "Notes progress (job ${{ matrix.shard }})"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i * 7)); done
+          exit 1
       - name: Keep PDFs for checking (1 day)
         if: always() && github.event.inputs.keep_pdfs == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: test-pdfs
+          name: test-pdfs-${{ matrix.shard }}
           path: maker/out/*.pdf
           if-no-files-found: ignore
           retention-days: 1
