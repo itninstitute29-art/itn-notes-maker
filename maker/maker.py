@@ -596,8 +596,9 @@ def main():
             status = "done"
             if cid in ws:
                 levels, bank, bad = check_ws(ws[cid])
-                publish = bad == 0
-                if not publish: status = "needs_review"
+                # a question whose maths did not add up is left out; the rest of the worksheet goes live
+                levels = {k: [q for q in v if not q.get("needs_review")] for k, v in levels.items()}
+                publish = True
                 for m in members:
                     for key, label, no in LEVELS:
                         if len(levels[key]) < 5: continue
@@ -609,7 +610,7 @@ def main():
                     if bank:
                         fn_json({"action": "bank", "chapter_id": m["chapter_id"], "questions": bank})
                 detail += f", worksheets {'/'.join(str(len(levels[k])) for k, _, _ in LEVELS)}, bank {len(bank)}"
-                if bad: detail += f", {bad} maths answer(s) to check (worksheets kept hidden)"
+                if bad: detail += f", {bad} question(s) left out (maths did not match)"
             else:
                 detail += ", worksheets missing"
                 status = "needs_review"
