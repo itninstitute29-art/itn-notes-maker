@@ -133,8 +133,13 @@ def error(row, step, msg):
         w.writerow([time.strftime("%Y-%m-%d %H:%M"), row["chapter_id"], row["lvl"], row["subject"], row["chapter"], step, str(msg)[:500]])
 
 
-def add_usage(state, cid, usage):
+KIND = {}
+
+
+def add_usage(state, cid, usage, kind="other"):
     r = state[cid]
+    k = KIND.setdefault(kind, [0, 0, 0])
+    k[0] += 1; k[1] += (usage.input_tokens or 0) + (usage.cache_read_input_tokens or 0); k[2] += usage.output_tokens or 0
     tin = (usage.input_tokens or 0) + (usage.cache_creation_input_tokens or 0)
     tread = usage.cache_read_input_tokens or 0
     tout = usage.output_tokens or 0
@@ -270,7 +275,7 @@ def notes_request(ch, text, fix=""):
     if fix:
         p += "\n\nYOUR LAST TRY WAS NOT ACCEPTED: " + fix + "\nWrite the notes again and fix this."
     p += "\n\nCHAPTER TEXT (reference only, do not copy):\n" + text
-    return {"model": MODEL, "max_tokens": 40000, "output_config": {"effort": "low"},
+    return {"model": MODEL, "max_tokens": 40000, "thinking": {"type": "disabled"}, "output_config": {"effort": "low"},
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": p}]}
 
@@ -281,7 +286,7 @@ def rewrite_request(html, hits):
          "same language. If a phrase is from a table of sample data or a list of steps, summarise it instead of copying it. "
          "Keep all other text, HTML tags, classes, headings and questions exactly as they are. Output only the full corrected HTML.\n\n"
          "COPIED PHRASES:\n" + "\n".join("- " + h for h in hits) + "\n\nNOTES HTML:\n" + html)
-    return {"model": MODEL, "max_tokens": 40000, "output_config": {"effort": "low"},
+    return {"model": MODEL, "max_tokens": 40000, "thinking": {"type": "disabled"}, "output_config": {"effort": "low"},
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": p}]}
 
@@ -292,14 +297,14 @@ def ws_request(ch, text):
                          language="Hindi" if hindi else "English",
                          hindi_note="This is a Hindi-medium subject: write q, options and why in Hindi as well." if hindi else "",
                          text=text)
-    return {"model": MODEL, "max_tokens": 32000, "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": WS_SCHEMA}},
+    return {"model": MODEL, "max_tokens": 32000, "thinking": {"type": "disabled"}, "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": WS_SCHEMA}},
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": p}]}
 
 
 def hindi_request(ch, html):
     p = TRANSLATE.replace("{course}", ch["lvl"]).replace("{subject}", ch["subject"]).replace("{html}", html)
-    return {"model": MODEL, "max_tokens": 64000, "output_config": {"effort": "low"},
+    return {"model": MODEL, "max_tokens": 64000, "thinking": {"type": "disabled"}, "output_config": {"effort": "low"},
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": p}]}
 
@@ -383,6 +388,7 @@ def main():
         need = [cid for cid in text if cid not in en and state[cid]["status"] != "failed"]
         if not need: break
         reqs = {}
+        redo_used = set(redo)
         for cid in need:
             reqs[f"n-{cid}"] = (rewrite_request(*redo[cid]) if cid in redo
                                 else notes_request(first[cid], text[cid], fix.get(cid, "")))
@@ -397,14 +403,14 @@ def main():
             if m is not None and cid not in ws:
                 try:
                     if isinstance(m, str): raise RuntimeError(m)
-                    add_usage(state, cid, m.usage)
+                    add_usage(state, cid, m.usage, "worksheets")
                     ws[cid] = json.loads(text_of(m))
                 except Exception as e:
                     error(state[cid], "worksheet", e)
             m = res.get(f"n-{cid}")
             try:
                 if isinstance(m, str) or m is None: raise RuntimeError(m or "no answer")
-                add_usage(state, cid, m.usage)
+                add_usage(state, cid, m.usage, "rewrite" if round_no and cid in redo_used else "notes")
                 html = clean(text_of(m))
                 why = check(html, ch, last_try=round_no == MAX_TRIES - 1)
                 hits = copied(html, text[cid])
@@ -439,7 +445,7 @@ def main():
             m = res.get(f"h-{cid}")
             try:
                 if isinstance(m, str) or m is None: raise RuntimeError(m or "no answer")
-                add_usage(state, cid, m.usage)
+                add_usage(state, cid, m.usage, "hindi")
                 h = clean(text_of(m))
                 bad = check(h, first[cid], hindi_copy=True, want_q=en[cid].count('class="q"'))
                 if bad: raise RuntimeError(", ".join(bad))
@@ -505,7 +511,9 @@ def main():
         cost = sum(float(r["cost_usd"]) for r in made)
         per = cost / len(made)
         print(f"\nTOKENS: {len(made)} chapter(s), input {tin:,}, output {tout:,}, cost ${cost:.4f} (Batch price)")
-        print(f"PER CHAPTER: ${per:.4f}  →  2,133 chapters ≈ ${per * 2133:.0f}  ·  8,500 chapters ≈ ${per * 8500:.0f}")
+        for k, (n, i, o) in KIND.items():
+            print(f"  {k}: {n} request(s), input {i:,}, output {o:,} (avg out {o // max(n, 1):,})")
+        print(f"PER CHAPTER: ${per:.4f}  →  10,771 chapters ≈ ${per * 10771:.0f}")
 
 
 if __name__ == "__main__":
