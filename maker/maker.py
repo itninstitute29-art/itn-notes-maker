@@ -48,7 +48,9 @@ COPYRIGHT (very important)
 - The chapter text below is only for you to read. Write every sentence in your own words.
 - Never copy a sentence, a line of a poem, a passage of a story or a textbook question word for word.
   Rewrite the textbook questions in your own words too, keeping their meaning.
-- Never use more than 6 words in a row from the chapter text (names, terms and formulas are fine)."""
+- Never use more than 6 words in a row from the chapter text (names, terms and formulas are fine).
+- For activities, experiments and examples: explain the idea in your own words. Do not reproduce the book's step lists,
+  its tables of sample data, or the names of the children/characters it uses in examples."""
 
 SYSTEM = "You write original study notes and practice questions for ITN Institute's learning app for Indian students. " \
          "You never copy textbook text; you explain it in your own simple words."
@@ -180,7 +182,7 @@ def words(s):
     return re.findall(r"[a-z0-9\u0900-\u097f]+", s)
 
 
-def copied(notes_html, source, n=9):
+def copied(notes_html, source, n=10):
     """Runs of n or more words that appear in the same order in the source chapter."""
     src = words(source)
     grams = {tuple(src[i:i + n]) for i in range(len(src) - n + 1)}
@@ -268,7 +270,18 @@ def notes_request(ch, text, fix=""):
     if fix:
         p += "\n\nYOUR LAST TRY WAS NOT ACCEPTED: " + fix + "\nWrite the notes again and fix this."
     p += "\n\nCHAPTER TEXT (reference only, do not copy):\n" + text
-    return {"model": MODEL, "max_tokens": 40000, "output_config": {"effort": "medium"},
+    return {"model": MODEL, "max_tokens": 40000, "output_config": {"effort": "low"},
+            "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
+            "messages": [{"role": "user", "content": p}]}
+
+
+def rewrite_request(html, hits):
+    p = ("Below are study notes (HTML). Some phrases in them are copied word for word from a textbook, which is not allowed. "
+         "Rewrite ONLY the sentences that contain these phrases, in your own simple words, keeping the meaning and the "
+         "same language. If a phrase is from a table of sample data or a list of steps, summarise it instead of copying it. "
+         "Keep all other text, HTML tags, classes, headings and questions exactly as they are. Output only the full corrected HTML.\n\n"
+         "COPIED PHRASES:\n" + "\n".join("- " + h for h in hits) + "\n\nNOTES HTML:\n" + html)
+    return {"model": MODEL, "max_tokens": 40000, "output_config": {"effort": "low"},
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": p}]}
 
@@ -365,13 +378,14 @@ def main():
         print(f"  source ok: {ch['chapter']} ({len(t.split())} words) {url}", flush=True)
 
     # 2) notes + worksheets, with rewrites when a check fails
-    fix = {}
+    fix, redo = {}, {}
     for round_no in range(MAX_TRIES):
         need = [cid for cid in text if cid not in en and state[cid]["status"] != "failed"]
         if not need: break
         reqs = {}
         for cid in need:
-            reqs[f"n-{cid}"] = notes_request(first[cid], text[cid], fix.get(cid, ""))
+            reqs[f"n-{cid}"] = (rewrite_request(*redo[cid]) if cid in redo
+                                else notes_request(first[cid], text[cid], fix.get(cid, "")))
             if cid not in ws:
                 reqs[f"w-{cid}"] = ws_request(first[cid], text[cid])
             set_row(state, cid, status="notes_sent", tries=int(state[cid].get("tries") or 0) + 1)
@@ -396,6 +410,9 @@ def main():
                 hits = copied(html, text[cid])
                 if hits:
                     why.append(f"{len(hits)} phrase(s) copied from the book, e.g. \"{hits[0]}\"")
+                redo.pop(cid, None)
+                if hits and len(why) == 1:
+                    redo[cid] = (html, hits)   # only copying is wrong: fix just those sentences
                 if why:
                     fix[cid] = "; ".join(why)
                     print(f"  ✗ {ch['chapter']}: {fix[cid]}", flush=True)
