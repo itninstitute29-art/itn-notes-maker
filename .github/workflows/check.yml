@@ -1,0 +1,23 @@
+name: Check keys
+# Only says whether the two secrets are set and work. Never prints a key.
+on:
+  push:
+    paths: [".github/workflows/check.yml"]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PIPELINE_TOKEN: ${{ secrets.PIPELINE_TOKEN }}
+        run: |
+          ok=1
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "ANTHROPIC_API_KEY: MISSING"; ok=0; else
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://api.anthropic.com/v1/models -H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01")
+            echo "ANTHROPIC_API_KEY: set, test answer $code (200 = works)"; [ "$code" = "200" ] || ok=0; fi
+          if [ -z "$PIPELINE_TOKEN" ]; then echo "PIPELINE_TOKEN: MISSING"; ok=0; else
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://pjebpvskiwdivbafxguq.supabase.co/functions/v1/notes-pipeline -H "x-pipeline-token: $PIPELINE_TOKEN" -H "Content-Type: application/json" -d '{"action":"pending","limit":1}')
+            echo "PIPELINE_TOKEN: set, test answer $code (200 = works)"; [ "$code" = "200" ] || ok=0; fi
+          [ "$ok" = "1" ]
