@@ -296,7 +296,11 @@ def notes_request(ch, text, fix=""):
                   f"({ch['course']}): explain the topics a student of this course must know for the chapter \"{ch['chapter']}\", "
                   "accurately and in your own words, with worked examples and questions of the kind asked in its exams. "
                   "Only write facts you are sure of; leave out anything you are not sure about. Do not name or quote any "
-                  "private publisher's book.")
+                  "private publisher's book. The notes must help a student PASS and SCORE WELL in this course's exam: "
+                  "clear definitions to learn by heart, the most-asked topics first, comparison tables, labelled diagrams, "
+                  "memory tricks, common mistakes to avoid, and model answers in the exam's pattern (for university courses: "
+                  "short 2-3 mark answers and long 5-10 mark answers with headings and points; for competitive and entrance "
+                  "exams: MCQ-style facts, shortcuts and solved MCQs like those asked in past papers).")
     else:
       source = ("The official NCERT textbook chapter (from ncert.nic.in) is given as plain text at the end, only for reference. "
               "Figures are missing from it and some lines may be broken. Base the notes ONLY on this chapter: its topics, terms, "
