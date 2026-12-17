@@ -2,6 +2,8 @@ name: Make notes
 # Notes (English + Hindi copy), Easy/Medium/Hard worksheets and the hidden question bank, with Claude Haiku (Batch API).
 # Run: Actions tab -> "Make notes" -> Run workflow.
 on:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours until the money limit is reached
   workflow_dispatch:
     inputs:
       chapter_ids:
