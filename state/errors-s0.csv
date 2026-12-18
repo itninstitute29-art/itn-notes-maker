@@ -273,3 +273,24 @@ time,chapter_id,lvl,subject,chapter,step,error
 2026-12-18 03:08,f5e8a208-3a75-4e30-838b-8aef92d9fb85,BCA (3-year NEP 2020),Digital Electronics and Computer Organisation – Sem 2,Memory and I/O organisation,pdf/upload,HTTP Error 500: Internal Server Error
 2026-12-18 03:16,e48d01f1-10d6-4b27-b7ab-7e8f34043d6b,BDS 4th Year (Final Year),Orthodontics & Dentofacial Orthopaedics,Occlusion and Malocclusion,written worksheet pdf,HTTP Error 500: Internal Server Error
 2026-12-18 03:57,4936c0ee-a5bc-43b4-b440-5d460ebbfa0b,Class 11,Political Science – Indian Constitution at Work,Election and Representation,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 07:42,0fb27488-4681-45b0-8dab-564abd70647e,Semester 4,Introductory Agrometeorology and Climate Change,Climate classification,notes try 1,"too few diagrams (1, need 3)"
+2026-12-18 07:42,7fb2ffcd-59e9-47ab-a011-98a8956894dc,CA Final,Paper 5: Indirect Tax Laws,Exemptions from GST,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:42,b47830a6-f308-4671-9005-91c7800264c0,CA Intermediate,Paper 3B: Taxation – Goods and Services Tax,Exemptions from GST,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:42,034221d2-9f53-4134-9518-81d55fe909c6,CA Final,Paper 5: Indirect Tax Laws,Value of supply,notes try 1,"too few solved questions; too few diagrams (2, need 3)"
+2026-12-18 07:42,caf66100-2f51-4486-88c3-fca05ecb4e9a,CA Intermediate,Paper 2: Corporate and Other Laws,Management and administration,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:42,b40a1d8c-1f39-4e56-9436-ddf32770fe19,CA Final,Paper 5: Indirect Tax Laws,e-way bill,notes try 1,too few solved questions
+2026-12-18 07:42,8c1b2352-58c3-4e4b-908c-3a2953e4124d,CA Final,Paper 4: Direct Tax Laws and International Taxation,"Assessment of trusts and institutions, political parties and other special entities",notes try 1,too few solved questions
+2026-12-18 07:44,caf66100-2f51-4486-88c3-fca05ecb4e9a,CA Intermediate,Paper 2: Corporate and Other Laws,Management and administration,notes try 2,"too few diagrams (2, need 3)"
+2026-12-18 07:49,a9fa3d15-2f10-47f0-b2ab-582012ab8d57,MSc Biotechnology (4 semesters),Sem 3 Paper 2 – Animal Biotechnology,Animal cell culture,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-18 07:54,5202353d-88cd-4bf6-8f1b-19b6b8275246,MEd (2-year),Educational Research Methods – Sem 1/2,Research proposal,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 08:18,1dbb3c5f-830b-4d03-8f73-213b818fa638,Semester 1,Fundamentals of Horticulture,Horticulture scope and classification,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 08:21,24d3ff6f-f5fa-4281-9e97-e22333dbd3fc,Semester 7,"Agricultural Marketing, Trade and Prices",Market functionaries,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>2.1', '<h3>2.2', '<h3>2.3', '<h3>2.4', '<h3>2.5', '<h3>2.6', '<h3>2.7', '<h3>5.1', '<h3>5.2']
+"
+2026-12-18 08:27,c34dda75-ce6a-4e73-af0e-b25f2bfa2078,Semester 1,Fundamentals of Agronomy,Tillage and tilth,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 08:40,c41cd3d9-76cc-46f5-b5ee-67d9f2e4ab1c,MSW (2-year),Social Work Profession and Practice – Sem 1,Professional ethics,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 08:50,b3fd598f-26ab-4ca1-9342-f3415de93e3a,CA Final,Paper 5: Indirect Tax Laws,Charge of GST,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 08:50,0f005236-2c4e-4dc7-a70d-65fe290e0574,CA Final,Self-Paced Module Set B: Strategic Cost and Performance Management,Modern business environment and cost management techniques,written worksheet pdf,HTTP Error 500: Internal Server Error
