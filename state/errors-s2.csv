@@ -287,3 +287,21 @@ AssertionError: ['<h3>4.1', '<h3>4.2', '<h3>4.3', '<h3>4.4', '<h3>4.5']
            ^^^^^^^
 AssertionError: ['<h3>6.1', '<h3>6.2', '<h3>6.3']
 "
+2026-12-18 19:18,2a3f2a73-51cc-4d0d-bf69-9a81204352d0,"MP NMMS (National Means-cum-Merit Scholarship, MP)","SAT (Scholastic Aptitude Test, Class 7–8)","Mathematics: number, algebra, geometry, mensuration, data",notes try 1,too few solved questions
+2026-12-18 19:18,1ea52c50-c295-4f05-995b-4e5f0e1691e7,"MP NMMS (National Means-cum-Merit Scholarship, MP)",MAT (Mental Ability Test),Number and alphabet series,notes try 1,too few solved questions
+2026-12-18 19:18,17ab4c1e-f210-4421-980c-8a5fb3176419,SOF IMO (International Mathematics Olympiad),Class 6–10 Mathematics syllabus,"Ratio, proportion and percentage",notes try 1,too few solved questions
+2026-12-18 19:18,71ae7e26-84aa-4c89-afbc-32b2bad88c7e,NTSE (National Talent Search Examination),Stage 1 (MP State) & Stage 2 (National),SAT History,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 19:18,87b2d53f-7de3-4b17-be69-bf2d31d1541f,CLAT (UG),Current Affairs including General Knowledge,Historical events of continuing significance,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-18 19:18,e066e644-0e78-4f85-88a3-f303406e9337,B.Tech Dairy Technology (core courses),Dairy Engineering,Refrigeration,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 19:18,3f0d13f1-f9e6-4983-b75b-5af43bf90d5f,B.Tech Dairy Technology (core courses),Market Milk,Sterilisation and UHT,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 19:18,223bfdd7-5819-4fd0-bb71-d4032561e4d8,B.Tech Dairy Technology (core courses),Dairy Microbiology,Milk hygiene,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 19:18,7f3c5e3f-17b2-40bc-987c-61b7457739d0,"MA – Drawing & Painting (2 Years, 4 Semesters)",Drawing & Painting – Sem 3 Paper 1 – Modern Indian Art,Raja Ravi Varma,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 19:18,46a05698-f69f-40bc-b0e3-3fedc430d504,"MA – Drawing & Painting (2 Years, 4 Semesters)",Drawing & Painting – Sem 3 Paper 1 – Modern Indian Art,"Amrita Sher-Gil, Tagore",notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 19:18,11938974-7473-4586-973b-ced92ada1921,"BA – Drawing & Painting (MP NEP 2020, 3 Years)",Drawing & Painting – Year 2 Sem 3 Paper 1 (Major) – History of Indian Art I,Pala and Jain schools,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-18 19:18,adfb2d53-001a-44a4-9018-d1b4d3b93aff,"MA – Drawing & Painting (2 Years, 4 Semesters)",Drawing & Painting – Sem 4 Paper 2 – Practical: Specialisation,Viva,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-18 19:18,4d4ec055-47df-4bb5-a058-7c5a6a442171,"MA – Economics (2 Years, 4 Semesters)",Economics – Sem 1 Paper 3 – Mathematical Methods for Economics,Linear programming,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 19:18,a750a097-23f8-4960-9965-c3f82b33d867,"BA – Economics (MP NEP 2020, 3 Years)",Economics – Year 3 Sem 5 Paper 1 (Major) – International Economics,Regional economic integration,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 19:22,71ae7e26-84aa-4c89-afbc-32b2bad88c7e,NTSE (National Talent Search Examination),Stage 1 (MP State) & Stage 2 (National),SAT History,notes try 2,"too few diagrams (2, need 3)"
+2026-12-18 19:30,053be2ce-34e6-4df3-a836-86fba281cc42,SOF IMO (International Mathematics Olympiad),Class 6–10 Mathematics syllabus,Mensuration,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 19:40,e1a12300-6324-42e2-941d-96cc929a205a,B.Tech Dairy Technology (core courses),Milk Products Technology,Indian dairy products,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 20:10,79636d82-3a0b-412b-b472-45b8a0783d4c,BTech Electrical – 2nd Year,Electrical Measurements,Wattmeters and Energy Meters,written worksheet pdf,HTTP Error 500: Internal Server Error
