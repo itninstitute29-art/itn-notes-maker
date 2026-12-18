@@ -290,3 +290,28 @@ AssertionError: ['<h3>2.1', '<h3>2.2', '<h3>2.3', '<h3>2.4', '<h3>3.1', '<h3>3.2
 2026-12-18 03:18,7e76f014-0d66-4016-bdbf-7dc99569584b,BDS 1st Year,General Human Anatomy (incl. Embryology & Histology),"Oral Cavity, Tongue and Palate",written worksheet pdf,HTTP Error 500: Internal Server Error
 2026-12-18 03:24,0760227f-bc45-4431-b757-24cde0f65fef,Bridal & Fashion Make-up Artist,Make-up Artist,Saree draping and hair accessories,pdf/upload,HTTP Error 500: Internal Server Error
 2026-12-18 03:29,6bc095df-c919-4f8e-b126-8ba72672ea33,BA LLB (5-Year Integrated),Interpretation of Statutes – Sem 7,Interpretation of the Constitution; General Clauses Act,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 07:38,54d338f9-b93f-4c34-a782-e818c6c9f99b,MSc Biotechnology (4 semesters),Sem 4 – Dissertation / Project,Dissertation and viva,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:38,edd4a3bf-432e-4b78-8cd6-37867b346ee3,BLISc (1-year),"Library, Information and Society",Professional associations,notes try 1,"too few diagrams (1, need 3)"
+2026-12-18 07:38,94b090e5-e6e4-4ad8-8b3a-47bda9ab6818,MSc Botany (4 semesters),Sem 3 Paper 3 – Gymnosperms & Palaeobotany / Elective,Elective topics,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-18 07:38,f692f86b-0fb7-46b0-88f5-7f70ede243e9,Semester 1,Introduction to Forestry,Forest policy and conservation,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-18 07:38,131a10fd-909b-4373-9dae-a983230ca5ad,CA Foundation,Paper 4: Business Economics,Theory of demand and supply,notes try 1,too few solved questions
+2026-12-18 07:38,d7010fc3-554d-42a2-92d7-139d0da168d8,CA Foundation,Paper 1: Accounting,Bank reconciliation statement,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:38,95887d8f-1db9-4da8-8eca-ad026a6a4a73,CA Foundation,Paper 4: Business Economics,Business cycles,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:38,87f68c2e-dc0b-4807-bad6-27fbb75e7bce,CA Final,Paper 6: Integrated Business Solutions (Multi-disciplinary Case Study),Direct and international tax issues,notes try 1,too few solved questions
+2026-12-18 07:38,1f674b54-611f-4d59-ba57-b054a140635e,CA Foundation,Paper 4: Business Economics,Determination of national income,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:38,215840dd-8650-4a40-abe7-9f13e31c201b,CA Final,Paper 5: Indirect Tax Laws,Payment of tax,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:38,bd320f12-2f50-49c6-9086-4e473aba59f3,CA Final,"Paper 3: Advanced Auditing, Assurance and Professional Ethics",Group audits,notes try 1,too few solved questions
+2026-12-18 07:42,bb1f8694-7d20-44e3-bd75-57718611a5da,Semester 1,Fundamentals of Soil Science,Soil organic matter,hindi copy,too few solved questions
+2026-12-18 07:42,162f2dc0-6000-497b-959c-c545b48f0cdb,MSW (2-year),Social Work Research – Sem 2,Research design,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-18 07:43,311748df-1483-4efa-afdc-652ef053fa07,BEd (2-year),Pedagogy of School Subject I and II (Hindi/English/Maths/Science/Social Science) – Year 1,Lesson and unit planning,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 07:49,70b315e4-881f-4e1f-a28b-b5f2a4caf27d,"BSc Biotechnology (3 years, NEP 2020)",Year 2 Sem 4 Paper 1 (Major) – Molecular Biology,Transcription,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 07:50,ec74b6fa-de83-4ebf-b685-8c7e8f6a0807,"BSc Biotechnology (3 years, NEP 2020)",Year 3 Sem 5 Paper 2 (Major) – Plant & Animal Biotechnology,Animal cell culture,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-18 07:59,06bef4ea-e337-4c98-b469-98c241136e50,"BSc Botany (3 years, NEP 2020)",Year 2 Sem 4 Paper 2 (Major) – Ecology & Phytogeography,Population and community ecology,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>2.1', '<h3>2.2', '<h3>2.3', '<h3>3.1', '<h3>3.2', '<h3>5.1']
+"
+2026-12-18 08:21,d7a9f711-407c-44d9-abe3-c9fab08889eb,Semester 2,Fundamentals of Agricultural Extension Education,Transfer of technology,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-18 08:27,5b011a06-2dfa-437a-8ea5-e43495bf99cd,BCom (3-year NEP 2020),Micro Economics – Year 1 Sem 1 Paper (Major),"Production function, laws of returns and cost curves",pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-18 08:34,2a5c9b13-089d-407f-8fef-2d2533a69cec,CA Foundation,Paper 4: Business Economics,Price determination in different markets,written worksheet pdf,HTTP Error 500: Internal Server Error
