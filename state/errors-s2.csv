@@ -266,3 +266,24 @@ AssertionError: ['<h3>5.1', '<h3>5.2', '<h3>5.3', '<h3>5.4', '<h3>5.5']
 2026-12-18 07:56,22a33368-0d5f-4c84-8771-7c008b6bf8b5,"BSc Biotechnology (3 years, NEP 2020)",Year 2 Sem 3 Paper 1 (Major) – Genetics,Extrachromosomal inheritance,pdf/upload,HTTP Error 500: Internal Server Error
 2026-12-18 08:24,7bd917c3-4bba-48ec-a064-8611159dcad9,Semester 2,Agricultural Informatics,Decision support systems,written worksheet pdf,HTTP Error 520: <none>
 2026-12-18 08:24,36db3a03-6d28-494f-8342-d4d92a37e9e3,Semester 2,Fundamentals of Agricultural Economics,Farm management basics,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-18 13:27,8ede5e4f-713a-4899-bdfd-a8cce1afc9b0,MSc Chemistry (4 semesters),Sem 3 Paper 3 – Special Paper / Elective,Elective unit I,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-18 13:27,f3d05fc5-1fdf-42c3-ab24-4f8e962c550c,MSc Chemistry (4 semesters),Sem 2 Paper 2 – Organic Chemistry II,Reagents in synthesis,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-18 13:27,bf6cb6de-b069-44dd-a1e7-94e5073b565f,CMA Final,Paper 19: Indirect Tax Laws and Practice,Customs Act and valuation,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 13:27,a1d9cfb5-7043-4324-afbc-223d478be767,CMA Intermediate,Paper 7: Direct and Indirect Taxation,"GST: ITC, registration and payment",notes try 1,"too few solved questions; too few diagrams (2, need 3)"
+2026-12-18 13:43,3fd83ece-8fbe-4664-8681-047fc04479ef,CA Final,Paper 5: Indirect Tax Laws,"Inspection, search, seizure and arrest",written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 13:44,722b5733-a939-4143-93c1-e8cb68c4f155,CA Final,Paper 5: Indirect Tax Laws,Valuation under the Customs Act 1962,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 13:51,70900905-df81-4d99-9f9e-810c53788461,"BSc Chemistry (3 years, NEP 2020)",Year 3 Sem 5 Paper 1 (Major) – Inorganic Chemistry III,d-block and f-block elements,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 13:54,0b37c262-54d8-4b11-b911-71864164e875,MSc Chemistry (4 semesters),Sem 4 – Dissertation / Project,Dissertation and viva,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 14:04,34657655-7bea-4397-85ca-af416af94216,BTech Civil – 4th Year,Environmental Engineering,Solid Waste Management,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>4.1', '<h3>4.2', '<h3>4.3', '<h3>4.4', '<h3>4.5']
+"
+2026-12-18 14:17,fdc65a3f-9468-4175-8631-a2b7099ab3ad,"BSc Computer Science (3 years, NEP 2020)",Year 2 Sem 4 Paper 1 (Major) – Operating Systems,Memory management,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 14:40,89e21fd1-7c1f-4f1f-bd65-cd693bb4dc86,CMA Intermediate,Paper 11: Financial Management and Business Data Analytics,Sources of finance and cost of capital,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>6.1', '<h3>6.2', '<h3>6.3']
+"
