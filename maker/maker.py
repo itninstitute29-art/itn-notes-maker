@@ -292,6 +292,12 @@ def no_hindi(ch):
     return ch.get("category", "") in NO_HINDI_CATS
 
 
+def school(ch):
+    """Class 1 to 12 (CBSE/NCERT and ICSE). Owner (18 Dec 2026): worksheets only for these, no other course gets any."""
+    m = re.match(r"Class (\d+)\b", ch.get("lvl") or "") or re.match(r"Class (\d+)\b", ch.get("category") or "")
+    return bool(m) and 1 <= int(m.group(1)) <= 12
+
+
 def notes_request(ch, text, fix=""):
     hindi = own_language(ch)
     lang = "Hindi (Devanagari script; write the headings in Hindi too)" if hindi else "English (simple English)"
@@ -440,7 +446,8 @@ def backfill(left_usd):
             if r["status"] == "done" or int(r.get("tries") or 0) >= 2}
     got = fn_json({"action": "wp_todo", "limit": min(5000, (want + len(skip)) * SHARDS)})["chapters"]
     groups = {}
-    for r in got: groups.setdefault((r["lvl"], r["subj"], r["chapter"]), []).append(r)
+    for r in got:
+        if school(r): groups.setdefault((r["lvl"], r["subj"], r["chapter"]), []).append(r)
     keys = [k for k, ms in groups.items() if min(m["chapter_id"] for m in ms) not in skip]
     keys = keys[SHARD::SHARDS][:want]
     if not keys: return
@@ -601,7 +608,7 @@ def make_notes():
                 reqs[f"n-{cid}"] = notes_request(first[cid], text[cid], fix.get(cid, ""))
             if cid not in ws:
                 reqs[f"w-{cid}"] = ws_request(first[cid], text[cid])
-            if cid not in wp:
+            if cid not in wp and school(first[cid]):
                 reqs[f"p-{cid}"] = wp_request(first[cid], text[cid])
             set_row(state, cid, status="notes_sent", tries=int(state[cid].get("tries") or 0) + 1)
         bid, res = run_batch(reqs)
@@ -710,7 +717,7 @@ def make_notes():
                 publish = True
                 for m in members:
                     for key, label, no in LEVELS:
-                        if len(levels[key]) < 5: continue
+                        if len(levels[key]) < 5 or not school(ch): continue
                         r = fn_json({"action": "worksheet", "course_id": m["course_id"], "chapter_id": m["chapter_id"],
                                      "title": f"{m['chapter']} — Worksheet ({label})", "level_no": no,
                                      "description": f"{label} level · {m['subject']}", "is_free": int(m["rank_in_subject"]) <= 2,
