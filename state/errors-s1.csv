@@ -348,3 +348,21 @@ AssertionError: ['<h3>2.1', '<h3>2.2', '<h3>2.3', '<h3>3.1', '<h3>3.2', '<h3>5.1
 AssertionError: ['<h3>4.1', '<h3>4.2', '<h3>4.3', '<h3>4.4']
 "
 2026-12-18 14:19,3c06ca6f-2916-4ad5-b627-d37edb0642ec,MSc Computer Science (4 semesters),Sem 2 Paper 3 – Compiler Design,Semantic analysis,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 19:19,62cb0f89-7a14-47a0-a8bf-d031e1aed458,INMO / IOQM (Indian Olympiad Qualifier in Mathematics),Pre-RMO to INMO syllabus,"Stages overview: IOQM, RMO, INMO, IMOTC",notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 19:19,398f8e59-2d17-4744-8cc5-b48e6c67c0f0,"MA – Drawing & Painting (2 Years, 4 Semesters)",Drawing & Painting – Sem 2 Paper 3 – Practical: Painting in Water and Oil Colour,Oil colour still life,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-18 19:19,17096703-ab4a-4512-b5c1-9def05268fa2,"MA – Drawing & Painting (2 Years, 4 Semesters)",Drawing & Painting – Sem 2 Paper 3 – Practical: Painting in Water and Oil Colour,Portfolio,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-18 19:19,70061151-b40f-4c59-b751-a136adad9d86,Home Appliance Repair Technician,Home Appliance Repair,Refrigerator basics,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 19:19,c312f932-2bf5-44fa-869d-2098587d2c24,BTech 1st Year (Common),Engineering Mathematics I,Partial Differentiation and Maxima-Minima,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 19:22,62cb0f89-7a14-47a0-a8bf-d031e1aed458,INMO / IOQM (Indian Olympiad Qualifier in Mathematics),Pre-RMO to INMO syllabus,"Stages overview: IOQM, RMO, INMO, IMOTC",notes try 2,too few solved questions
+2026-12-18 19:26,cd2684b0-801d-4455-a2b1-f6ed249c47bd,NTSE (National Talent Search Examination),Stage 1 (MP State) & Stage 2 (National),"MAT: analogy, classification, series",hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-18 19:26,908ede4c-4a01-49d8-a74e-c00439505032,Assistant Electrician,Assistant Electrician,Electrical safety and first aid,hindi copy,too few solved questions
+2026-12-18 19:26,f22f3498-cf60-40dd-829c-44dfec038d3e,MSc Electronics (4 semesters),Sem 1 Paper 1 – Mathematical Methods & Network Analysis,Synthesis,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-18 19:27,cd2684b0-801d-4455-a2b1-f6ed249c47bd,NTSE (National Talent Search Examination),Stage 1 (MP State) & Stage 2 (National),"MAT: analogy, classification, series",pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>4.1', '<h3>4.2']
+"
+2026-12-18 19:37,d8c431b3-04e3-4ea1-a4c1-b45c073ec802,BFSc (core courses),Fish Biology and Taxonomy,Fish classification,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 20:10,848702e7-b339-41e5-9fde-2f14818292c7,"BA – Drawing & Painting (MP NEP 2020, 3 Years)",Drawing & Painting – Year 2 Sem 3 Paper 1 (Major) – History of Indian Art I,Indian sculpture and architecture,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-18 20:56,8915d160-5827-4393-b9f0-8f05b5267014,BTech 1st Year (Common),Basic Electrical and Electronics Engineering,Transformers,written worksheet pdf,HTTP Error 500: Internal Server Error
