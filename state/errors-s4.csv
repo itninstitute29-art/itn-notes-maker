@@ -281,3 +281,27 @@ AssertionError: ['<h3>2.1', '<h3>2.2', '<h3>2.3', '<h3>2.4', '<h3>2.5', '<h3>5.1
            ^^^^^^^
 AssertionError: ['<h3>1.1', '<h3>1.2', '<h3>2.1', '<h3>3.1', '<h3>3.2', '<h3>3.3', '<h3>4.1', '<h3>4.2', '<h3>5.1', '<h3>5.2']
 "
+2026-12-18 07:37,a882628b-91fe-47f7-bb3a-d3fed017a2bc,MSc Biotechnology (4 semesters),Sem 4 – Dissertation / Project,Experimental work,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-18 07:37,22fd92eb-7045-444e-a554-cd7afff9430c,MLISc (1-year),Management of Libraries and Information Centres,Quality assurance,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:37,85188091-51d4-4201-b7ab-ec708a390d25,Semester 3,Statistical Methods,Correlation and regression,notes try 1,too few solved questions
+2026-12-18 07:37,dc392ea2-62d2-4356-9690-1c637f0ee362,Semester 4,Renewable Energy and Green Technology,Green technologies in agriculture,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-18 07:37,7d4ac64b-51b3-473c-b482-6bf72774bc0c,CA Final,Self-Paced Module Set A: Corporate and Economic Laws,Companies Act 2013 – advanced provisions,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-18 07:37,b8894d18-2d35-49ba-9767-2f8795e3923b,CA Intermediate,Paper 3A: Taxation – Income Tax Law,Residence and scope of total income,notes try 1,too few solved questions
+2026-12-18 07:37,3759188f-961a-4a23-8650-fd0c89ce5b8e,CA Intermediate,Paper 3A: Taxation – Income Tax Law,Profits and gains of business or profession,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:37,8bbccc89-496f-4fb7-95ed-5d104e08e58c,CA Final,Self-Paced Module Set A: Corporate and Economic Laws,Insolvency and Bankruptcy Code 2016,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:37,53261f28-39db-43d3-92ad-210b41574ec1,CA Intermediate,Paper 4: Cost and Management Accounting,Unit and batch costing,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:37,07011565-390a-4c37-9a43-649df098c03d,CA Final,Paper 4: Direct Tax Laws and International Taxation,Deductions from gross total income,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:37,1161d782-41eb-4dfb-9419-767d453a8dac,CA Intermediate,Paper 3B: Taxation – Goods and Services Tax,Payment of tax,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:44,1c069905-6984-4e41-90be-2370ea9790c4,"BSc Botany (3 years, NEP 2020)",Year 3 Sem 5 Paper 1 (Major) – Plant Physiology,Photosynthesis,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-18 07:44,8a56f2d4-8283-471d-b8b7-fc9e74754a33,Semester 4,Problematic Soils and their Management,Acid soils,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-18 07:49,93f2fc9e-9837-4eae-855f-73feb49bb4bc,MSc Biotechnology (4 semesters),Sem 1 Paper 2 – Cell Biology,Membrane dynamics,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 08:04,5207374a-12f0-4577-9cd4-9e2a26f6e835,BLISc (1-year),Knowledge Organisation: Classification (Theory),Colon and Dewey Decimal schemes,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>3.1', '<h3>3.2', '<h3>3.3', '<h3>3.4', '<h3>4.1', '<h3>4.2', '<h3>4.3']
+"
+2026-12-18 08:30,903471dc-1dc6-424d-b445-28ca918e19c8,Semester 6,Protected Cultivation and Secondary Agriculture,Polyhouse crop production,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 08:37,1bd5767b-1c84-4686-84ab-f39d90fd48eb,Semester 3,Agricultural Microbiology,Microbial decomposition,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 09:03,34f4d6c8-530b-4ff7-825a-6a492e13f2e9,CA Final,Paper 2: Advanced Financial Management,Risk management,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 09:22,3759188f-961a-4a23-8650-fd0c89ce5b8e,CA Intermediate,Paper 3A: Taxation – Income Tax Law,Profits and gains of business or profession,written worksheet pdf,HTTP Error 500: Internal Server Error
