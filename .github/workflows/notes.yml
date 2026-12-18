@@ -1,5 +1,5 @@
 name: Make notes
-# Notes (English + Hindi copy), Easy/Medium/Hard worksheets and the hidden question bank, with Claude Haiku (Batch API).
+# Notes (English + Hindi copy), Easy/Medium/Hard worksheets (online MCQ + written exam-paper PDFs) and the hidden question bank, with Claude Haiku (Batch API).
 # Run: Actions tab -> "Make notes" -> Run workflow.
 on:
   schedule:
@@ -12,6 +12,9 @@ on:
       spread:
         description: "Or: how many new chapters per job (5 jobs run at once)"
         default: "350"
+      wp_backfill:
+        description: "Written worksheets for older chapters: how many chapters per job"
+        default: "40"
       keep_pdfs:
         description: "Keep the made PDFs for 1 day (to check a test)"
         type: boolean
@@ -57,6 +60,7 @@ jobs:
           SHARD: ${{ matrix.shard }}
           SHARDS: "5"
           MAX_USD: "95"
+          WP_BACKFILL: ${{ github.event.inputs.wp_backfill || '40' }}
           MAX_WAIT_MIN: "300"
         run: python3 maker.py
       - name: Save progress (state/ files)

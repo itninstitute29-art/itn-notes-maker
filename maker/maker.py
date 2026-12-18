@@ -9,6 +9,7 @@ Work split (to keep the Claude bill small):
 
 Rounds per run:  1) notes + worksheets for every waiting chapter (one batch)   2) rewrites for failed checks
                  3) Hindi copy of the English notes (one batch)                4) PDFs + upload + register
+                 5) written worksheets (exam-paper PDFs) for chapters made before they existed (WP_BACKFILL a job)
 State lives in chapters.csv (one line per chapter), so a stopped run carries on where it stopped.
 Problems go to errors.csv.
 
@@ -26,6 +27,7 @@ from pathlib import Path
 import anthropic
 
 import lib
+import paper
 from lib import CACHE, OUT, PROMPT, TRANSLATE, clean, check, find_source, fn_json, own_language, register, render, slugify, upload
 
 HERE = Path(__file__).resolve().parent
@@ -104,6 +106,9 @@ WS_SCHEMA = {
     "additionalProperties": False,
 }
 LEVELS = [("easy", "Easy", 1), ("medium", "Medium", 2), ("hard", "Hard", 3)]
+WP_STATE = STATE_DIR / f"wp-s{SHARD}.csv"
+WP_FIELDS = ["chapter_id", "lvl", "subject", "chapter", "status", "tries", "cost_usd", "detail", "updated"]
+WP_PER_CHAPTER_USD = 0.004
 
 
 # ---------- state ----------
@@ -400,6 +405,96 @@ def hindi_request(ch, html):
             "messages": [{"role": "user", "content": p}]}
 
 
+def wp_request(ch, text):
+    return paper.paper_request(ch, text, MODEL, SYSTEM, own_language(ch))
+
+
+def publish_papers(ch, members, data, name):
+    """Written worksheets (Easy/Medium/Hard PDFs with answer key) for every stream of the chapter. Returns e.g. '3/3'."""
+    lang = "hi" if own_language(ch) else "en"
+    made = 0
+    for key, label, no in LEVELS:
+        lv = paper.check_paper(data.get(key) or {})
+        if not lv: continue
+        body, n = paper.paper_html(ch, key, lv, lang)
+        title = f"{ch['chapter']} · Worksheet {label}"
+        if len(title) > 90: title = title[:87] + "…"
+        pdf, _ = render(body, f"{name}-ws-{key}", title, lang, min_pages=1)
+        path = upload(pdf, f"materials/{ch['course_id']}/{name}-ws-{key}.pdf")
+        for m in members:
+            r = fn_json({"action": "wsfile", "topic_id": m["topic_id"], "course_id": m["course_id"],
+                         "title": f"Worksheet {no} — {label}", "file_path": path, "sort_order": no, "is_free": no == 1})
+            if not r.get("ok"): raise RuntimeError(f"wsfile: {r}")
+        made += 1
+    return f"{made}/3"
+
+
+def backfill(left_usd):
+    """Written worksheets for chapters whose notes were made before written worksheets existed (owner's class order)."""
+    want = int(os.environ.get("WP_BACKFILL", "0") or 0)
+    if want <= 0 or left_usd <= 0: return
+    want = min(want, int(left_usd / WP_PER_CHAPTER_USD / SHARDS))
+    if want <= 0: return
+    rows = {r["chapter_id"]: r for r in read_csv(WP_STATE)}
+    skip = {cid for p in STATE_DIR.glob("wp-s*.csv") for cid, r in ((r["chapter_id"], r) for r in read_csv(p))
+            if r["status"] == "done" or int(r.get("tries") or 0) >= 2}
+    got = fn_json({"action": "wp_todo", "limit": min(5000, (want + len(skip)) * SHARDS)})["chapters"]
+    groups = {}
+    for r in got: groups.setdefault((r["lvl"], r["subj"], r["chapter"]), []).append(r)
+    keys = [k for k, ms in groups.items() if min(m["chapter_id"] for m in ms) not in skip]
+    keys = keys[SHARD::SHARDS][:want]
+    if not keys: return
+    print(f"\nWRITTEN WORKSHEETS (older chapters): {len(keys)} chapter(s)", flush=True)
+
+    def save():
+        with open(WP_STATE, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=WP_FIELDS); w.writeheader()
+            for r in rows.values(): w.writerow({k: r.get(k, "") for k in WP_FIELDS})
+
+    first, reqs = {}, {}
+    for k in keys:
+        ms = groups[k]
+        ch = min(ms, key=lambda m: m["chapter_id"])
+        cid = ch["chapter_id"]; first[cid] = (ch, ms)
+        try:
+            url, txt = chapter_text(ch)
+        except Exception as e:
+            url, txt = None, str(e)
+        r = rows.setdefault(cid, {"chapter_id": cid, "lvl": ch["lvl"], "subject": ch["subject"], "chapter": ch["chapter"], "tries": "0"})
+        r.update(status="sent", tries=str(int(r.get("tries") or 0) + 1), updated=time.strftime("%Y-%m-%d %H:%M"))
+        reqs[f"p-{cid}"] = wp_request(ch, txt if url else "")
+    save()
+    bid, res = run_batch(reqs)
+    for cid, (ch, ms) in first.items():
+        r = rows[cid]
+        m = res.get(f"p-{cid}")
+        try:
+            if isinstance(m, str) or m is None: raise RuntimeError(m or "no answer")
+            u = m.usage
+            cost = BATCH * (((u.input_tokens or 0) + (u.cache_creation_input_tokens or 0)) * PRICE_IN +
+                            (u.cache_read_input_tokens or 0) * PRICE_CACHE_READ + (u.output_tokens or 0) * PRICE_OUT) / 1e6
+            r["cost_usd"] = f"{float(r.get('cost_usd') or 0) + cost:.5f}"
+            name = f"itn-{slugify(ch['lvl'])[:30]}-{slugify(ch['chapter'])}-{cid[:8]}"
+            done = publish_papers(ch, ms, json.loads(text_of(m)), name)
+            r.update(status="done" if done != "0/3" else "failed", detail=f"written worksheets {done}")
+            print(f"  ✓ written worksheets: {ch['chapter']} ({done})", flush=True)
+        except Exception as e:
+            r.update(status="failed", detail=str(e)[:200])
+            print(f"  ✗ written worksheets: {ch['chapter']}: {e}", flush=True)
+        r["updated"] = time.strftime("%Y-%m-%d %H:%M")
+        save()
+    made = [r for r in rows.values() if r.get("cost_usd") and r["status"] == "done"]
+    if made:
+        per = sum(float(r["cost_usd"]) for r in made) / len(made)
+        print(f"WRITTEN WORKSHEETS PER CHAPTER: ${per:.4f}", flush=True)
+
+
+def spent_all():
+    _, every = load_state()
+    s = sum(float(r.get("cost_usd") or 0) for r in every.values())
+    return s + sum(float(r.get("cost_usd") or 0) for p in STATE_DIR.glob("wp-s*.csv") for r in read_csv(p))
+
+
 def run_batch(reqs):
     """reqs: {custom_id: params}. Returns (batch id, {custom_id: message or error text})."""
     b = client.messages.batches.create(requests=[{"custom_id": k, "params": v} for k, v in reqs.items()])
@@ -429,11 +524,11 @@ def text_of(msg):
 
 
 # ---------- one run ----------
-def main():
+def make_notes():
     if len(lib.TOKEN) < 16: sys.exit("PIPELINE_TOKEN is missing")
     WORK.mkdir(parents=True, exist_ok=True)
     state, every = load_state()
-    spent = sum(float(r.get("cost_usd") or 0) for r in every.values())
+    spent = spent_all()
     print(f"spent so far (all jobs): ${spent:.2f} of ${MAX_USD:.0f}", flush=True)
 
     ids = [x.strip() for x in os.environ.get("CHAPTER_IDS", "").split(",") if x.strip()]
@@ -475,7 +570,7 @@ def main():
     if not todo: return
 
     first = {cid: next(m for m in groups[cid] if m["chapter_id"] == cid) for cid in todo}
-    text, en, ws = {}, {}, {}
+    text, en, ws, wp = {}, {}, {}, {}
 
     # 1) chapter text
     for cid in todo:
@@ -506,6 +601,8 @@ def main():
                 reqs[f"n-{cid}"] = notes_request(first[cid], text[cid], fix.get(cid, ""))
             if cid not in ws:
                 reqs[f"w-{cid}"] = ws_request(first[cid], text[cid])
+            if cid not in wp:
+                reqs[f"p-{cid}"] = wp_request(first[cid], text[cid])
             set_row(state, cid, status="notes_sent", tries=int(state[cid].get("tries") or 0) + 1)
         bid, res = run_batch(reqs)
         for cid in need:
@@ -519,6 +616,14 @@ def main():
                     ws[cid] = json.loads(text_of(m))
                 except Exception as e:
                     error(state[cid], "worksheet", e)
+            m = res.get(f"p-{cid}")
+            if m is not None and cid not in wp:
+                try:
+                    if isinstance(m, str): raise RuntimeError(m)
+                    add_usage(state, cid, m.usage, "written worksheets")
+                    wp[cid] = json.loads(text_of(m))
+                except Exception as e:
+                    error(state[cid], "written worksheet", e)
             m = res.get(f"n-{cid}")
             try:
                 if isinstance(m, str) or m is None: raise RuntimeError(m or "no answer")
@@ -542,7 +647,7 @@ def main():
                     print(f"  ✗ {ch['chapter']}: {fix[cid]}", flush=True)
                     error(state[cid], f"notes try {round_no + 1}", fix[cid])
                     if "different chapter" in why[0] and round_no < MAX_TRIES - 1:
-                        text[cid] = ""; fix.pop(cid, None); ws.pop(cid, None)  # wrong book page: use the syllabus instead
+                        text[cid] = ""; fix.pop(cid, None); ws.pop(cid, None); wp.pop(cid, None)  # wrong book page: use the syllabus instead
                     elif round_no == MAX_TRIES - 1:
                         set_row(state, cid, status="failed", detail=fix[cid])
                     continue
@@ -618,6 +723,12 @@ def main():
             else:
                 detail += ", worksheets missing"
                 status = "needs_review"
+            if cid in wp:
+                try:
+                    detail += f", written worksheets {publish_papers(ch, members, wp[cid], name)}"
+                except Exception as e:
+                    error(state[cid], "written worksheet pdf", e)
+                    detail += ", written worksheets failed"
             set_row(state, cid, status=status, detail=detail)
             print(f"  ✓ live: {ch['chapter']} — {detail}", flush=True)
         except Exception as e:
@@ -639,6 +750,12 @@ def main():
         for k, (n, i, o) in KIND.items():
             print(f"  {k}: {n} request(s), input {i:,}, output {o:,} (avg out {o // max(n, 1):,})")
         print(f"PER CHAPTER: ${per:.4f}  →  10,771 chapters ≈ ${per * 10771:.0f}")
+
+
+def main():
+    make_notes()
+    if os.environ.get("CHAPTER_IDS", "").strip(): return
+    backfill(MAX_USD - spent_all())
 
 
 if __name__ == "__main__":

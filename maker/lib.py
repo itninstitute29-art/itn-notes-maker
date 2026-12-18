@@ -326,7 +326,7 @@ def log(path, row):
         w.writerow([time.strftime("%Y-%m-%d %H:%M"), *row])
 
 
-def render(html, name, title, lang):
+def render(html, name, title, lang, min_pages=3):
     (OUT / f"{name}.body.html").write_text(html)
     work = OUT / name
     r = subprocess.run([sys.executable, str(HERE / "make.py"), str(OUT / f"{name}.body.html"), title, str(work), lang],
@@ -338,7 +338,7 @@ def render(html, name, title, lang):
     if r.returncode != 0 or not pdf.exists():
         raise RuntimeError("render: " + (r.stderr or r.stdout)[-400:])
     n = pages(pdf)
-    if n < 3:
+    if n < min_pages:
         raise RuntimeError(f"PDF too short ({n} pages)")
     return pdf, n
 
