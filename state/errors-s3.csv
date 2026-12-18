@@ -305,3 +305,24 @@ AssertionError: ['<h2>17.2']
            ^^^^^^^
 AssertionError: ['<h3>4.1', '<h3>4.2', '<h3>4.3', '<h3>4.4', '<h3>4.5', '<h3>4.6', '<h3>4.7', '<h3>4.8', '<h3>5.1', '<h3>5.2', '<h3>5.3', '<h3>5.4', '<h3>6.1', '<h3>6.2', '<h3>6.3']
 "
+2026-12-18 07:38,2ade3f9d-42d2-4fa3-b1ed-3b7588ca136d,MLISc (1-year),Digital Libraries and ICT Applications,Preservation,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:38,02fbf8c6-1ed8-42c3-8ddc-10c26c52552e,BSW (3-year),Field Work and Block Placement – Sem 1-6,Orientation visits,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:38,bacbffcb-ccd1-4080-b215-fac3c112f36b,CA Foundation,Paper 3: Quantitative Aptitude,Linear inequalities,notes try 1,too few solved questions
+2026-12-18 07:38,1fa43b1f-b8cf-4cc8-bf69-b61f7b801359,CA Intermediate,Paper 6B: Strategic Management,Strategic analysis: internal environment,notes try 1,too few solved questions
+2026-12-18 07:38,100a5291-3a06-4987-b42e-e0d73024dd7c,CA Final,Paper 4: Direct Tax Laws and International Taxation,Income from house property,notes try 1,too few solved questions
+2026-12-18 07:38,61132c62-0b06-4acb-9fb7-42e96956681d,CA Final,Paper 1: Financial Reporting,"Ind AS on assets (Ind AS 2, 16, 23, 36, 38, 40, 105, 116)",notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-18 07:38,7eacedd6-811d-47e3-8a4f-37da8e6e715f,CA Intermediate,Paper 3A: Taxation – Income Tax Law,"Aggregation of income, set-off and carry forward of losses",notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:38,4bfcfbf3-8c32-4a71-9766-101f735466c0,CA Final,"Paper 3: Advanced Auditing, Assurance and Professional Ethics",Review of financial information,notes try 1,"too few diagrams (2, need 3)"
+2026-12-18 07:38,830b1867-75bd-4d8b-9886-c0e025505733,CA Foundation,Paper 3: Quantitative Aptitude,Measures of central tendency and dispersion,notes try 1,too few solved questions
+2026-12-18 07:43,20a9d809-1712-463d-b9b0-3d4df86a6f16,BLISc (1-year),Information Sources and Services,Reference sources,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-18 07:43,590b996b-60e6-482f-b340-bff02bfd7b8d,"BSc Botany (3 years, NEP 2020)",Year 2 Sem 4 Paper 1 (Major) – Taxonomy of Angiosperms,Phylogeny,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-18 07:45,e2cc8be4-7f69-448e-bd3b-f441978a6b92,MEd (2-year),Educational Research Methods – Sem 1/2,Quantitative and qualitative analysis,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>3.1', '<h3>3.2', '<h3>3.3', '<h3>4.1']
+"
+2026-12-18 07:47,69729f03-4928-4a8f-a17a-9974f7be71e9,MSc Biotechnology (4 semesters),Sem 2 Paper 3 – Bioinformatics,Biological databases,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 07:56,b87caeb7-8219-46f4-bfe3-07bcd6b1d507,"BSc Biotechnology (3 years, NEP 2020)",Year 3 Sem 6 Paper 1 (Major) – Bioprocess Technology,Enzyme technology,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 08:24,ae6214a3-1eab-4a31-8a27-88fe14d49a85,Semester 2,Fundamentals of Agricultural Economics,Production economics,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-18 08:50,f85f87d2-990d-40ba-bbb4-b8566e2b7e5d,CA Final,Paper 1: Financial Reporting,Conceptual Framework for financial reporting under Ind AS,written worksheet pdf,HTTP Error 500: Internal Server Error
