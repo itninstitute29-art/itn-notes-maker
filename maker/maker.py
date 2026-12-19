@@ -28,7 +28,7 @@ import anthropic
 
 import lib
 import paper
-from lib import CACHE, OUT, PROMPT, TRANSLATE, clean, check, find_source, fn_json, own_language, register, render, slugify, upload
+from lib import CACHE, OUT, PROMPT, TRANSLATE, clean, check, find_source, fn_json, own_language, register, render, slugify, upload, upload_html
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -697,6 +697,7 @@ def make_notes():
             pdf_en, n = render(en[cid], name, title, "hi" if own_language(ch) else "en")
             key = path
             path = upload(pdf_en, key)
+            upload_html(name, key)
             en_ids = [m["material_id"] or register(topic_id=m["topic_id"], course_id=m["course_id"],
                                                    title=f"{m['chapter']} — Complete Notes", file_path=path,
                                                    is_free=int(m["rank_in_subject"]) <= 2) for m in members]
@@ -707,6 +708,7 @@ def make_notes():
                 pdf_hi, nh = render(hi[cid], name + "-hi", title, "hi")
                 hpath = key[:-4] + "-hi.pdf"
                 hpath = upload(pdf_hi, hpath)
+                upload_html(name + "-hi", key[:-4] + "-hi.pdf")
                 for eid in en_ids:
                     register(hindi_of=eid, title=f"{hi_title[:150]} — पूरे नोट्स", file_path=hpath)
                 detail += f" + Hindi {nh} pages"

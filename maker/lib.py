@@ -368,6 +368,23 @@ def upload(pdf, path):
     return up.get("path") or path
 
 
+def upload_html(name, pdf_path):
+    """Phone page of the same notes (owner, 19 Dec 2026: PDF letters are too small on phones).
+    The app shows it in "Big text" mode. Best effort: the notes are still fine without it."""
+    try:
+        html = (OUT / f"{name}.html").read_text()
+        # the ITN logo is already inside the app: keep the page small
+        html = re.sub(r"data:image/jpeg;base64,[A-Za-z0-9+/=]{200,}", "data:image/jpeg;base64,ITNLOGO", html)
+        path = pdf_path[:-4] + ".html" if pdf_path.endswith(".pdf") else pdf_path
+        path = path[3:] if path.startswith("b2:") else path
+        up = http(f"{FN}?action=upload&path={urllib.request.quote(path)}", html.encode(),
+                  {"Content-Type": "text/html; charset=utf-8", "x-pipeline-token": TOKEN})
+        return bool(up.get("ok"))
+    except Exception as e:  # noqa: BLE001
+        print("phone page not saved:", e)
+        return False
+
+
 def register(**kw):
     reg = fn_json({"action": "register", **kw})
     if not reg.get("ok"):
