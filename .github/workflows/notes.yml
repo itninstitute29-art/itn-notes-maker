@@ -3,7 +3,7 @@ name: Make notes
 # Run: Actions tab -> "Make notes" -> Run workflow.
 on:
   schedule:
-    - cron: "23 */6 * * *"   # every 6 hours until the money limit is reached
+    - cron: "23 */3 * * *"   # every 3 hours (owner, 19 Dec 2026: no idle machine) until the money limit is reached
   workflow_dispatch:
     inputs:
       chapter_ids:
