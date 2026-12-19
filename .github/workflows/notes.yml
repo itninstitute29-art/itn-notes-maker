@@ -14,7 +14,7 @@ on:
         default: "350"
       wp_backfill:
         description: "Written worksheets for older chapters: how many chapters per job"
-        default: "40"
+        default: "0"
       keep_pdfs:
         description: "Keep the made PDFs for 1 day (to check a test)"
         type: boolean
@@ -60,7 +60,7 @@ jobs:
           SHARD: ${{ matrix.shard }}
           SHARDS: "5"
           MAX_USD: "95"
-          WP_BACKFILL: ${{ github.event.inputs.wp_backfill || '40' }}
+          WP_BACKFILL: ${{ github.event.inputs.wp_backfill || '0' }}   # owner, 19 Dec 2026: off until all new notes are made
           MAX_WAIT_MIN: "300"
         run: python3 maker.py
       - name: Save progress (state/ files)
