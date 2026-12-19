@@ -358,3 +358,19 @@ AssertionError: ['<h3>4.1', '<h3>4.2', '<h3>4.3', '<h3>4.4', '<h3>5.1', '<h3>5.2
 2026-12-19 07:55,5271f100-ccf8-4be7-bf12-9431c3476447,KG 1 – Activity Syllabus,Maths – Numbers 1–50,"Shapes: rectangle, oval, star",pdf/upload,HTTP Error 500: Internal Server Error
 2026-12-19 07:56,ff51339e-d301-4bce-8a27-937f176e0b9a,KG 2 – Activity Syllabus,Maths – Numbers 1–100,Subtraction up to 10,pdf/upload,HTTP Error 500: Internal Server Error
 2026-12-19 08:14,e2d151c3-14e7-4f8b-861b-7bb54bb2292e,KG 2 – Activity Syllabus,English – Reading & Writing Readiness,Rhymes and short stories,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 09:59,75fd6337-f7a9-40d4-abfb-90a8f6163af2,MBBS 3rd Year Part 1 (Third Professional Part I),Otorhinolaryngology (ENT),Facial nerve disorders,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 09:59,6a740d19-72d6-44e9-a76c-93b6d553fff7,MBBS 3rd Year Part 1 (Third Professional Part I),Otorhinolaryngology (ENT),Epistaxis,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 09:59,92a15d9e-272e-4041-845b-09aef31410e3,"MCA (2-year, 4 semesters)",Research Methodology and IPR – Sem 3,Intellectual property rights,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 09:59,f4c7421f-98a9-4ee5-beb0-501c727fad88,"MCom (2-year, 4 semesters)",Income Tax and GST (Advanced) – Sem 3,Tax management and assessment procedure,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 10:05,34b80ca9-0464-4772-ab3f-cb54bf9ae807,MBA (DAVV Indore) – Semester IV,Retail Management (Marketing Elective),Retailing: concept and formats,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>4.1', '<h3>4.2', '<h3>4.3', '<h3>4.4', '<h3>4.5', '<h3>4.6', '<h3>4.7', '<h3>4.8', '<h3>5.1', '<h3>5.2', '<h3>5.3', '<h3>5.4']
+"
+2026-12-19 10:12,5395d47a-eee0-40c8-aa49-091ce6b3bd9e,MBBS 2nd Year (Second Professional),Forensic Medicine & Toxicology,Identification,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>3.1', '<h3>3.2', '<h3>3.3', '<h3>3.4', '<h3>4.1', '<h3>4.2', '<h3>5.1', '<h3>5.2', '<h3>5.3']
+"
