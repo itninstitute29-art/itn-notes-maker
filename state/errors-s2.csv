@@ -387,3 +387,31 @@ AssertionError: ['<h3>3.1', '<h3>3.2', '<h3>3.3', '<h3>3.4', '<h3>4.1', '<h3>4.2
 2026-12-19 13:16,29ea96c9-dc92-4639-b88b-d9583fc14d93,D.Pharm 1st Year,Pharmacognosy,Fibres and adulteration,notes try 1,too few solved questions
 2026-12-19 13:16,f9edc162-cbbb-46cf-a9ae-b0a108c8cb93,D.Pharm 2nd Year,Pharmacy Law and Ethics,Medicinal and Toilet Preparations Act,notes try 1,"too few diagrams (2, need 3)"
 2026-12-19 13:25,b32bbbb6-f3ef-42d6-ba09-44ff70467e30,Drawing & Painting,Drawing & Painting,"Sketching, composition and portfolio",hindi copy,too few solved questions
+2026-12-19 15:58,7609ea66-7b57-4c77-b5f8-ee9563cb0741,"MA – Philosophy (2 Years, 4 Semesters)",Philosophy – Sem 3 Paper 2 – Contemporary Western Philosophy,"Analytic philosophy: Russell, Moore",notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 15:58,6fa25bda-67f5-473d-a105-8e247a93ccdd,BPT 4th Year,Research Methodology and Biostatistics,Research designs,notes try 1,too few solved questions
+2026-12-19 15:58,b6e28262-8e24-4fdb-9c39-b2deef0cf2ac,"BA – Political Science (MP NEP 2020, 3 Years)",Political Science – Year 2 Sem 4 Paper 2 (Major) – Western Political Thought,Marx and Hegel,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 15:58,25da4562-61cf-4028-a11a-ac3d6455d06f,"BA – Psychology (MP NEP 2020, 3 Years)",Psychology – Year 3 Sem 5 Paper 1 (Major) – Abnormal and Clinical Psychology,Anxiety and mood disorders,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 15:58,cd675175-8e1c-44be-ac0e-ebf7a56e4152,"BA – Psychology (MP NEP 2020, 3 Years)",Psychology – Year 3 Sem 5 Paper 1 (Major) – Abnormal and Clinical Psychology,Psychotic and personality disorders,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 15:58,686dd962-bf37-4672-b5d1-479f298668df,"MA – Psychology (2 Years, 4 Semesters)",Psychology – Sem 4 Paper 4 – Dissertation / Practicum,Viva-voce,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 15:58,df4ec738-0607-4715-9f15-eb285e8d1bc1,"BA – Public Administration (MP NEP 2020, 3 Years)",Public Administration – Year 1 Sem 1 Paper 1 (Major) – Introduction to Public Administration,Public vs private administration,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 16:05,0dbf7b7a-3a14-4164-8546-740202be09d0,"MA – Philosophy (2 Years, 4 Semesters)",Philosophy – Sem 1 Paper 3 – Logic,Propositional logic,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>4.1', '<h3>4.2', '<h3>4.3', '<h3>4.4', '<h3>4.5']
+"
+2026-12-19 16:16,f733daad-f4cb-4460-86e1-5ca561166c22,BPT 2nd Year,Electrotherapy,Physics of electricity,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 16:26,b38bbfcc-820b-4bca-8f36-f7aacdfc1ea3,Diploma 1st Year (Common),Applied Mathematics,Algebra and Partial Fractions,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 16:35,5de3b5e0-3683-41b5-940f-3463a66d3998,BCom (3-year NEP 2020),Principles of Management – Year 1 Sem 1 Paper (Major),"Planning: types, process, MBO, decision-making",pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>5.1', '<h3>5.2', '<h3>7.1', '<h3>7.2', '<h3>7.3', '<h3>8.1', '<h3>8.2', '<h3>8.3']
+"
+2026-12-19 16:39,9251bed8-15b0-48e6-86df-e76d96adee9f,"MA – Psychology (2 Years, 4 Semesters)",Psychology – Sem 2 Paper 1 – Theories of Personality,Learning and cognitive theories,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 16:39,4fc3adde-a036-4a88-a784-ee20b7de8a12,"MA – Psychology (2 Years, 4 Semesters)",Psychology – Sem 3 Paper 3 – Psychological Testing,Personality tests,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>5.1', '<h3>5.2', '<h3>5.3']
+"
