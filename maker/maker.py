@@ -35,6 +35,7 @@ ROOT = HERE.parent
 SHARD = int(os.environ.get("SHARD", "0") or 0)
 SHARDS = max(1, int(os.environ.get("SHARDS", "1") or 1))
 MAX_USD = float(os.environ.get("MAX_USD", "95") or 95)        # all runs together stop here
+MCQ_WS = False  # owner, 19 Dec 2026: no online MCQ worksheets and no hidden MCQ bank for any course (too easy); written worksheets stay for Class 1-12
 PER_CHAPTER_USD = 0.0095                                         # measured: ~$0.009-0.012 a chapter
 STATE_DIR = ROOT / "state"
 STATE = STATE_DIR / f"s{SHARD}.csv"
@@ -606,7 +607,7 @@ def make_notes():
                 reqs[f"n-{cid}"] = rewrite_request([htmllib.unescape(nodes[k][2]).strip() for k in marked])
             else:
                 reqs[f"n-{cid}"] = notes_request(first[cid], text[cid], fix.get(cid, ""))
-            if cid not in ws:
+            if MCQ_WS and cid not in ws:
                 reqs[f"w-{cid}"] = ws_request(first[cid], text[cid])
             if cid not in wp and school(first[cid]):
                 reqs[f"p-{cid}"] = wp_request(first[cid], text[cid])
