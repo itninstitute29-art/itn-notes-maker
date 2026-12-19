@@ -398,3 +398,18 @@ AssertionError: ['<h3>4.1', '<h3>4.2']
 2026-12-19 07:39,c79f3d0f-60a5-436f-bc81-df4f20bd7a93,"BSc Mathematics (3 years, NEP 2020)",Year 3 Sem 5 Paper 1 (Major) – Complex Analysis,Complex integration and Cauchy theorem,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
 2026-12-19 07:39,18027792-4639-4d61-b6c5-9800db628072,MSc Mathematics (4 semesters),Sem 3 Paper 1 – Functional Analysis,Bounded operators,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
 2026-12-19 08:06,f213e318-e290-4e49-b7c0-84de6a50f0e2,KG 1 – Activity Syllabus,English – Letters & Phonics,"Three-letter CVC words (cat, bat, sun)",pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 10:00,0fe5b5a5-9c52-4782-859e-65abc0cbb673,MBBS 3rd Year Part 1 (Third Professional Part I),Otorhinolaryngology (ENT),Clinical examination and investigations in ENT,notes try 1,too few solved questions
+2026-12-19 10:00,27512af4-5d73-4226-9feb-0ec5d71ce312,"MCA (2-year, 4 semesters)",Mathematical Foundations of Computer Science – Sem 1,Number theory and counting,notes try 1,too few solved questions
+2026-12-19 10:00,0f36764d-3a33-4ca9-b694-a01dde22c43f,MSc Microbiology (4 semesters),Sem 2 Paper 1 – Molecular Biology & Microbial Genetics,Gene regulation,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 10:00,97ad6fc5-e772-4db8-916f-5e1cabf0497a,"MA – Music (2 Years, 4 Semesters)",Music – Sem 3 Paper 4 – Music Education and Pedagogy,Music therapy,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 10:00,f441adb7-30b4-432a-9fa0-ae9f38707d2c,"MA – Music (2 Years, 4 Semesters)",Music – Sem 2 Paper 2 – Practical II,"Tala: Rupak, Dhamar",notes try 1,"too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 10:03,97ad6fc5-e772-4db8-916f-5e1cabf0497a,"MA – Music (2 Years, 4 Semesters)",Music – Sem 3 Paper 4 – Music Education and Pedagogy,Music therapy,notes try 2,"too few diagrams (2, need 3)"
+2026-12-19 10:09,3cb3adb3-edfc-42fa-b89b-f39a7aafa249,"MCom (2-year, 4 semesters)",Advanced Financial Accounting – Sem 1,Accounting standards and Ind AS,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-19 10:09,fbe28636-daf0-4ba6-8f4e-ffa811a994c2,MSc Microbiology (4 semesters),Sem 3 Paper 3 – Food & Dairy Microbiology / Elective,Fermented foods,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-19 10:32,26915cfb-9678-4a16-8085-02cbb2e72017,"BSc Microbiology (3 years, NEP 2020)",Year 1 Sem 1 Paper 1 (Major) – Introduction to Microbiology,Culture media and techniques,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>3.1', '<h3>3.2', '<h3>3.3', '<h3>5.1', '<h3>5.2', '<h3>7.1', '<h3>7.2']
+"
+2026-12-19 10:35,d2b08948-9b10-46c8-921c-80088c8f4940,"MA – Music (2 Years, 4 Semesters)",Music – Sem 2 Paper 2 – Practical II,Khayal composition,pdf/upload,HTTP Error 500: Internal Server Error
