@@ -305,3 +305,34 @@ AssertionError: ['<h3>6.1', '<h3>6.2', '<h3>6.3']
 2026-12-18 19:30,053be2ce-34e6-4df3-a836-86fba281cc42,SOF IMO (International Mathematics Olympiad),Class 6–10 Mathematics syllabus,Mensuration,written worksheet pdf,HTTP Error 500: Internal Server Error
 2026-12-18 19:40,e1a12300-6324-42e2-941d-96cc929a205a,B.Tech Dairy Technology (core courses),Milk Products Technology,Indian dairy products,written worksheet pdf,HTTP Error 500: Internal Server Error
 2026-12-18 20:10,79636d82-3a0b-412b-b472-45b8a0783d4c,BTech Electrical – 2nd Year,Electrical Measurements,Wattmeters and Energy Meters,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-19 01:31,3637d3bf-21cd-47c5-8fd7-e6108673eb59,Entrepreneurship & Small Business (Beginner to Advanced),Entrepreneurship & Small Business,"Registrations: Udyam (MSME), GST, shop licence, FSSAI",notes try 1,too few solved questions
+2026-12-19 01:31,d5ed9d55-d31c-4eef-8b77-70a25831d82e,GATE CS (Computer Science and IT),Core CS Subjects,Programming and Data Structures,notes try 1,too few solved questions
+2026-12-19 01:31,a0292480-d586-42ee-ac9b-91fac62809ba,ESE / IES (UPSC Engineering Services),ESE Prelims and Mains Structure,Discipline Paper I Objective (Prelims Paper 2),notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 01:31,6d8f4314-b3ba-47d2-8062-723c48642922,GATE ME (Mechanical Engineering),Core ME Subjects,"Thermodynamics, IC Engines and Power Plants",notes try 1,too few solved questions
+2026-12-19 01:31,0f1590c3-36fc-4d88-9797-496e4f37b01a,General Knowledge Course,General Knowledge,"Books, Authors and Important Days",notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 01:31,f3282961-a5bf-4315-a8fe-2b75c8a81230,"MA – Geography (2 Years, 4 Semesters)",Geography – Sem 3 Paper 2 – Regional Planning and Development,Planning regions of India,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 01:31,49cbf7cf-17ba-40e6-9f9b-d457f61c703a,"Health, Nutrition and First Aid (Basic Certificate)",Personal and Community Health,Physical activity and yoga,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 01:31,6e12298b-0afd-471a-947b-b80e1f545788,"MA – Home Science (2 Years, 4 Semesters)",Home Science – Sem 2 Paper 3 – Resource Management,Management process,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 01:31,7df78eb0-5c5b-4021-8403-dccfdcb67c1f,MSc Home Science (4 semesters),Sem 4 Paper 1 – Special Paper (Specialization),Advanced topic I,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 01:31,c7ab8f7f-f5bd-4d17-b999-9760ae64f4a2,"MA – Home Science (2 Years, 4 Semesters)",Home Science – Sem 1 Paper 2 – Advanced Nutrition,Energy metabolism,notes try 1,"too short; too few diagrams (0, need 3)"
+2026-12-19 01:31,7a52e317-8572-455d-8744-f7e4e0092f42,MSc Home Science (4 semesters),Sem 3 Paper 1 – Extension & Community Development,Programme evaluation,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 01:31,daf832cd-97a8-4697-a8bc-8ebb1b6c64a5,MSc Home Science (4 semesters),Sem 4 Paper 1 – Special Paper (Specialization),Advanced topic IV,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 01:35,7df78eb0-5c5b-4021-8403-dccfdcb67c1f,MSc Home Science (4 semesters),Sem 4 Paper 1 – Special Paper (Specialization),Advanced topic I,notes try 2,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 01:35,daf832cd-97a8-4697-a8bc-8ebb1b6c64a5,MSc Home Science (4 semesters),Sem 4 Paper 1 – Special Paper (Specialization),Advanced topic IV,notes try 2,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 01:37,daf832cd-97a8-4697-a8bc-8ebb1b6c64a5,MSc Home Science (4 semesters),Sem 4 Paper 1 – Special Paper (Specialization),Advanced topic IV,notes try 3,"too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 01:38,daf832cd-97a8-4697-a8bc-8ebb1b6c64a5,MSc Home Science (4 semesters),Sem 4 Paper 1 – Special Paper (Specialization),Advanced topic IV,notes try 4,"too few solved questions; too short; too few diagrams (0, need 1)"
+2026-12-19 01:51,c41268ca-6e7c-47b0-99f3-6e1071cb4dcb,Entrepreneurship & Small Business (Beginner to Advanced),Entrepreneurship & Small Business,"Operations, suppliers and inventory",pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>4.1', '<h3>4.2', '<h3>4.3', '<h3>4.4']
+"
+2026-12-19 01:54,2e847f03-c2f8-4b18-9997-09d9ff3c2c47,Fashion Designing (Beginner to Advanced),Fashion Designing,"Trend research, mood board and collection planning",pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 02:13,7606e14e-82e7-47d8-80f7-be76ff444896,"MA – Geography (2 Years, 4 Semesters)",Geography – Sem 1 Paper 3 – Human Geography,Social and political geography,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 02:32,48debbb5-3def-4ad4-b4b2-c57c8ae0a900,"BA – History (MP NEP 2020, 3 Years)",History – Year 3 Sem 6 Paper 2 (Major) – Modern India (1857–1950) and World History,Gandhian era movements,written worksheet pdf,HTTP Error 500: Internal Server Error
+2026-12-19 02:44,99a38247-ffa9-44b5-912d-d5c6d3d4612d,"MA – Home Science (2 Years, 4 Semesters)",Home Science – Sem 4 Paper 4 – Dissertation / Project,Data collection,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>4.1', '<h3>4.2', '<h3>4.3', '<h3>4.4', '<h3>5.1', '<h3>5.2']
+"
