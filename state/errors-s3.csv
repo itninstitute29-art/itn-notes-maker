@@ -438,3 +438,18 @@ AssertionError: ['<h3>1.1', '<h3>1.2', '<h3>1.3', '<h3>4.1']
 2026-12-19 10:25,3f448fa4-f916-4741-86a6-1d99e20f8f21,"MCom (2-year, 4 semesters)",Marketing Management – Sem 2,Services and rural marketing,pdf/upload,HTTP Error 500: Internal Server Error
 2026-12-19 10:29,0be70cfd-3cc0-46cb-88db-5bb654a1df78,MSc Microbiology (4 semesters),Sem 3 Paper 2 – Environmental & Agricultural Microbiology,Biogeochemical cycles,pdf/upload,HTTP Error 500: Internal Server Error
 2026-12-19 10:35,11952301-3726-431e-afa0-ec080a07947d,"MA – Music (2 Years, 4 Semesters)",Music – Sem 1 Paper 2 – Practical I: Vocal / Instrumental,Bilambit khayal,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 13:16,c5b66425-3af3-41b9-90a3-106aa4c59c99,"MA – Music (2 Years, 4 Semesters)",Music – Sem 4 Paper 2 – Practical IV,Viva and demonstration,notes try 1,"too few diagrams (1, need 3)"
+2026-12-19 13:16,aa122125-41a8-4f22-a849-79ed42922e11,Nursery – Activity Syllabus,"Art, Music & Movement",Free drawing and colouring,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 13:16,ca8cfae3-9e41-4451-a258-b18def51215e,Nursery – Activity Syllabus,"Art, Music & Movement",Clay play and paper craft,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 13:16,7d6bd63d-5743-47e3-9f81-8cfa6fe2f082,Nursery – Activity Syllabus,English – Letters & Rhymes,Picture-word matching,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 1)"
+2026-12-19 13:16,095a6075-6d1f-40ab-83c9-4c6c3f4253d1,ANM (2 years),Health Promotion and Nursing II,Community mobilisation and records,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:16,de31ea6b-6157-4239-9466-d8bd29b60d13,B.Pharm Semester 6,Pharmacology III,Chemotherapy,notes try 1,too few solved questions
+2026-12-19 13:16,46acd771-608b-4a4a-81da-96af6061e38c,B.Pharm Semester 4,Pharmacology I,Drugs acting on neuromuscular junction,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:16,77cc79a7-ed69-4ae5-a500-b5917a6092f3,B.Pharm Semester 5,Pharmaceutical Jurisprudence,Medicinal and Toilet Preparations,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:24,d1cc57b3-9a9b-476d-8d36-3f3570e763c8,BSc Nursing 2nd Year,"Professionalism, Ethics and Professional Values",Professional conduct and INC code,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-19 13:50,a909f7bb-b696-4def-a26c-6787c6f5602f,BSc Nursing 3rd Year,Child Health Nursing I and II,Congenital disorders and rehabilitation,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>3.1', '<h3>3.2', '<h3>3.3', '<h3>3.4', '<h3>3.5', '<h3>3.6', '<h3>6.1', '<h3>6.2']
+"
