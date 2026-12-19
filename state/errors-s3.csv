@@ -470,3 +470,27 @@ AssertionError: ['<h3>5.1', '<h3>5.2', '<h3>5.3', '<h3>5.4', '<h3>5.5']
 "
 2026-12-19 16:37,2f20c001-df45-471d-a32f-8ef802347a60,"MA – Public Administration (2 Years, 4 Semesters)",Public Administration – Sem 2 Paper 3 – Financial Administration,Budget process in India,pdf/upload,HTTP Error 500: Internal Server Error
 2026-12-19 16:40,1b323517-37f2-46cf-8bf1-41a9387f92b4,"MA – Public Administration (2 Years, 4 Semesters)",Public Administration – Sem 2 Paper 3 – Financial Administration,Audit and CAG,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 19:09,aa0cce25-cd8b-493a-bde8-0e1c800f43a3,"BA – Sanskrit (MP NEP 2020, 3 Years)",Sanskrit – Year 1 Sem 1 Paper 1 (Major) – Sanskrit Kavya,Shishupalvadham/Naishadhcharitam (selected),notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 1)"
+2026-12-19 19:09,e1b0213f-99ef-4fc8-bcad-fa1e28a08054,"MA – Sociology (2 Years, 4 Semesters)",Sociology – Sem 2 Paper 3 – Social Stratification,Social mobility,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 19:09,e1b14e92-5a1b-4d6f-a32f-03dad4f9e261,"MA – Sociology (2 Years, 4 Semesters)",Sociology – Sem 4 Paper 1 – Political Sociology,Social movements,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 19:09,8a691741-751a-4568-a596-291f6b4faec0,"BA – Sociology (MP NEP 2020, 3 Years)",Sociology – Year 1 Sem 2 Paper 2 (Major) – Indian Society,Social change in India,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 19:09,0f6d24ac-62e6-44c6-a2da-6ceb6d59e991,"BA – Sociology (MP NEP 2020, 3 Years)",Sociology – Year 2 Sem 3 Paper 1 (Major) – Sociological Thought,Parsons and Merton,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 19:09,f8c20bd0-8412-4bbe-a111-c4c2b54fd44c,MSc Statistics (4 semesters),Sem 1 Paper 1 – Real Analysis & Linear Algebra,Matrices,notes try 1,too few solved questions
+2026-12-19 19:09,08785dfc-73be-4982-9261-864a59bf954e,"BSc Statistics (3 years, NEP 2020)",Year 2 Sem 3 Paper 1 (Major) – Probability Distributions,Sampling distributions,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 19:09,a810c745-41d2-4341-8ec7-7d26caee4e98,MSc Zoology (4 semesters),Sem 4 Paper 1 – Special Paper II (Elective),Advanced topic III,notes try 1,"too few solved questions; too short; too few diagrams (2, need 3)"
+2026-12-19 19:09,58b242ed-16a3-4062-b511-04dfb30962cc,MSc Zoology (4 semesters),Sem 3 Paper 3 – Special Paper I (Elective),Elective unit IV,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 19:09,cabbdbc4-26c5-4bb3-ab59-8a68cab45597,JEE Main,Mathematics,Integral Calculus,notes try 1,too few solved questions
+2026-12-19 19:09,71f60537-3b6f-41ec-912a-161816645531,MP Civil Judge (Junior Division) Entry Level Exam,Interview (Viva Voce),Mock interview practice,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 19:09,bb048bdc-7700-47d2-bdaf-2df5f5956b16,"MPESB Other Exams (Forest Guard, Samooh-2/3, Sub Engineer common portion)",Common Subjects,General knowledge and MP GK,notes try 1,"too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 19:09,59c93323-177f-4832-8e68-7b39c0583754,MPPSC State Service Exam,Mains GS Paper 2,"Local self-government, Panchayati Raj",notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 19:09,707f9162-7d9e-4b8c-972b-e89c7f3646de,AISSEE Class 6 (Sainik School),"Language, General Knowledge & Intelligence","Intelligence - series, analogy, classification, patterns",notes try 1,too few solved questions
+2026-12-19 19:09,8d648b2a-ff39-4a1a-9cd2-a4d65ed0d7cf,JNVST Class 9 (Lateral Entry),Mathematics,Exponents and powers,notes try 1,too few solved questions
+2026-12-19 19:20,8f86b428-809e-4b59-8aff-be2d346adcfb,"BSc Statistics (3 years, NEP 2020)",Year 3 Sem 5 Paper 2 (Major) – Design of Experiments,ANOVA,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-19 19:20,ef16c83d-89a1-4e5c-8435-0025b1172b5e,MSc Statistics (4 semesters),Sem 2 Paper 1 – Statistical Inference I,Interval estimation,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-19 19:20,eba9c168-5848-4250-a248-7812a5447869,MP Civil Judge (Junior Division) Entry Level Exam,Prelims – Limitation Act 1963 & Registration Act 1908,"Limitation: bar of limitation, extension and condonation of delay",hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-19 19:51,f376ac05-7e73-4690-bf24-be2e2acf8742,JEE Main,Chemistry,Hydrocarbons,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>2.1', '<h3>2.2', '<h3>2.3', '<h3>2.4', '<h3>2.5', '<h3>3.1', '<h3>3.2', '<h3>3.3', '<h3>3.4', '<h3>3.5', '<h3>3.6', '<h3>4.1', '<h3>4.2', '<h3>5.1', '<h3>5.2', '<h3>5.3', '<h3>5.4', '<h3>5.5']
+"
