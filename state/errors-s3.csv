@@ -453,3 +453,20 @@ AssertionError: ['<h3>1.1', '<h3>1.2', '<h3>1.3', '<h3>4.1']
            ^^^^^^^
 AssertionError: ['<h3>3.1', '<h3>3.2', '<h3>3.3', '<h3>3.4', '<h3>3.5', '<h3>3.6', '<h3>6.1', '<h3>6.2']
 "
+2026-12-19 15:58,73123759-dac9-488a-98a6-b14d5b0c34a6,"MA – Philosophy (2 Years, 4 Semesters)",Philosophy – Sem 4 Paper 4 – Dissertation,Topic selection,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 15:58,3b22e86b-04c7-45bf-9e92-00b69b2e768f,"MA – Philosophy (2 Years, 4 Semesters)",Philosophy – Sem 4 Paper 4 – Dissertation,Review of literature,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 15:58,aaf85097-031b-46e6-9024-b35365c59726,"MA – Philosophy (2 Years, 4 Semesters)",Philosophy – Sem 3 Paper 3 – Philosophy of Religion,Religious experience,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 15:58,a2af1147-21ac-4d2d-8cc1-e2434c0b1ce8,MSc Physics (4 semesters),Sem 4 – Dissertation / Project,Literature survey,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 15:58,ce80ed81-3036-46b5-8c0a-a7fc47564d52,BPT 2nd Year,Pharmacology,Muscle relaxants,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 15:58,9b9756dc-8ee6-42a3-91db-1191fe3b8748,Diploma 1st Year (Common),Engineering Graphics,Isometric Views,notes try 1,too few solved questions
+2026-12-19 15:58,d0676c3e-7c43-4a02-b05e-98ed4eef77b9,"MA – Psychology (2 Years, 4 Semesters)",Psychology – Sem 3 Paper 4 – Industrial and Organisational Psychology,Organisational culture,notes try 1,"too few solved questions; too short; too few diagrams (1, need 3)"
+2026-12-19 15:58,3df2cd54-1f01-4b1c-9301-aa910ea37346,"MA – Public Administration (2 Years, 4 Semesters)",Public Administration – Sem 4 Paper 1 – Administrative Law and Accountability,Judicial review,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 16:04,9e77b5b9-f52a-4d0e-bdd2-703447e1b11f,"MA – Philosophy (2 Years, 4 Semesters)",Philosophy – Sem 3 Paper 3 – Philosophy of Religion,Nature of religion,hindi copy,too few solved questions
+2026-12-19 16:29,7a82581b-7c64-4fe0-a2ab-035196e40dcf,Diploma Mechanical Engineering 2nd-3rd Year,Manufacturing Technology,Metrology,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>5.1', '<h3>5.2', '<h3>5.3', '<h3>5.4', '<h3>5.5']
+"
+2026-12-19 16:37,2f20c001-df45-471d-a32f-8ef802347a60,"MA – Public Administration (2 Years, 4 Semesters)",Public Administration – Sem 2 Paper 3 – Financial Administration,Budget process in India,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 16:40,1b323517-37f2-46cf-8bf1-41a9387f92b4,"MA – Public Administration (2 Years, 4 Semesters)",Public Administration – Sem 2 Paper 3 – Financial Administration,Audit and CAG,pdf/upload,HTTP Error 500: Internal Server Error
