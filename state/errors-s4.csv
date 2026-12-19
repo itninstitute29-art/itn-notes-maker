@@ -395,3 +395,29 @@ AssertionError: ['<h3>3.1', '<h3>3.2', '<h3>3.3', '<h3>3.4', '<h3>4.1', '<h3>4.2
 AssertionError: ['<h3>2.1', '<h3>2.2', '<h3>2.3', '<h3>3.1', '<h3>3.2', '<h3>3.3', '<h3>4.1']
 "
 2026-12-19 10:30,dbf8f6b3-37d5-4cb4-a2af-c68ee880d702,Financial Literacy Foundation,Personal Finance Basics,"Banking Basics: Accounts, UPI, Cards",pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 13:15,5bf69eae-39c8-4e99-82da-5630a5775b74,"MA – Music (2 Years, 4 Semesters)",Music – Sem 4 Paper 3 – Biographies and Gharanas,Instrumental gharanas,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 13:15,ced2953a-acaa-4e94-af05-e8b8b636993c,"MA – Music (2 Years, 4 Semesters)",Music – Sem 3 Paper 2 – Practical III,Stage performance,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 13:15,077d1aeb-2a80-4732-996a-8e338d0e8854,"MA – Music (2 Years, 4 Semesters)",Music – Sem 4 Paper 3 – Biographies and Gharanas,Contemporary maestros,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:15,0acf1bcc-b685-4724-802c-df8c5821d2da,Indian Classical Vocal Music (Beginner to Intermediate),Hindustani Vocal Music,"Saptak, shuddh and vikrit swar",notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:15,6eb6e6ef-56b5-4a74-832c-7652f3ca6e34,NISM Series V-A Mutual Fund Distributors,Mutual Fund Distributors,Equity Funds,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:15,835cc279-9b4a-4e2b-8471-f8709c060a4d,NISM Series V-A Mutual Fund Distributors,Mutual Fund Distributors,Taxation of Mutual Funds,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:15,11f388b5-f941-45f8-be71-747939c45586,BSc Nursing 1st Year,Nursing Foundations II,Nursing process and care planning,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:15,a4723eba-de59-4a94-8ef4-fc84e024b2fe,GNM 3rd Year,Medical-Surgical Nursing II,Oncology nursing,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:15,f9441564-6588-4136-8715-2cceaf57c1da,BSc Nursing 3rd Year,Mental Health Nursing I and II,Mental Health Act,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:15,14f4ef0b-910c-47a6-bf89-dc2b927dc3bc,DMLT (2 years),Haematology,Blood collection,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:15,c57c3e0f-4689-414b-ae7f-b61685461fbd,DMLT (2 years),Clinical Biochemistry,Renal function tests,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:15,ff3fd736-3dce-471a-aba3-3426d233f848,D.Pharm 2nd Year,Pharmacy Law and Ethics,Pharmacy Act 1948,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:15,b3711c5c-5352-444a-b4e8-7c9e5c11442d,B.Pharm Semester 5,Pharmaceutical Jurisprudence,Pharmacy Act,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:15,e67481bf-ca2e-4cd2-b21d-12508a21f743,B.Pharm Semester 6,Pharmacology III,Biological and clinical aspects,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 13:15,15562ac5-2497-4341-a0f1-41249a8a12fc,D.Pharm 2nd Year,Pharmacology,Chemotherapy,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 13:21,14f4ef0b-910c-47a6-bf89-dc2b927dc3bc,DMLT (2 years),Haematology,Blood collection,notes try 2,"too few diagrams (2, need 3)"
+2026-12-19 13:21,b3711c5c-5352-444a-b4e8-7c9e5c11442d,B.Pharm Semester 5,Pharmaceutical Jurisprudence,Pharmacy Act,notes try 2,"too few diagrams (2, need 3)"
+2026-12-19 13:21,15562ac5-2497-4341-a0f1-41249a8a12fc,D.Pharm 2nd Year,Pharmacology,Chemotherapy,notes try 2,too few solved questions
+2026-12-19 13:25,ced2953a-acaa-4e94-af05-e8b8b636993c,"MA – Music (2 Years, 4 Semesters)",Music – Sem 3 Paper 2 – Practical III,Stage performance,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-19 13:46,6b56d42e-01c9-458d-a904-c96898c0d4e6,Diploma in Radiology and Imaging Technology,"Introduction to Special Imaging (USG, CT, MRI)",Ultrasound principles,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 13:58,d92f35c5-8f9a-493f-9659-b44ef6668b7f,D.Pharm 1st Year,Pharmacognosy,"Carbohydrates, lipids and proteins",pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>2.1', '<h3>2.2', '<h3>2.3', '<h3>3.1', '<h3>3.2', '<h3>4.1', '<h3>4.2']
+"
