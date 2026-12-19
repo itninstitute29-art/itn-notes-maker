@@ -412,3 +412,29 @@ AssertionError: ['<h3>5.1', '<h3>5.2']
            ^^^^^^^
 AssertionError: ['<h3>2.1', '<h3>2.2', '<h3>2.3']
 "
+2026-12-19 09:59,98fa7c1e-a0b8-4d94-882b-e6904ef41900,MBA (DAVV Indore) – Semester III,Sales & Distribution Management (Marketing Elective),Sales management and selling process,notes try 1,too few solved questions
+2026-12-19 09:59,19977177-9e2b-4381-8699-43864a86c5b3,MBA (DAVV Indore) – Semester III,Training & Development (HR Elective),Training: concept and needs assessment,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 09:59,0426225f-58a8-4bd9-9373-be1b8ef7d7a7,MBA (DAVV Indore) – Semester IV,International Marketing (Marketing Elective),International market selection and entry,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 09:59,82834526-755b-48a0-bd0a-a130daf834fa,MBA (DAVV Indore) – Semester III,Training & Development (HR Elective),Training design and methods,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 09:59,559f3327-e6c7-4eb0-aa3e-629bcc29b3fe,MBA (DAVV Indore) – Semester III,Corporate Taxation (Finance Elective),Tax planning for corporates,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 09:59,baa6bc22-6c28-4274-a107-21c8b41633a1,MBA (DAVV Indore) – Semester II,Operations Research / Management Science,Queuing theory and simulation,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 09:59,bdae57eb-5065-4f86-87f1-a5dd8d1cb1ee,MBA (DAVV Indore) – Semester IV,International Marketing (Marketing Elective),Export procedures and documentation,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 09:59,58052174-f775-45c7-9b49-d4c246d96138,MBBS 2nd Year (Second Professional),Microbiology,Respiratory tract infections,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 09:59,6af90355-77aa-48c6-887a-b2ee577c8435,MBBS 3rd Year Part 2 (Third Professional Part II),General Surgery (including Orthopaedics and Anaesthesiology),Urinary system and genitalia,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 09:59,a2a765f3-43d8-4897-a1e8-74c2340dd7b5,BTech Mechanical – 4th Year,CAD/CAM and Automation,Geometric Modelling,notes try 1,too few solved questions
+2026-12-19 09:59,18869fdb-5dd6-4bfe-8e72-ccf3e4ea6053,MSc Microbiology (4 semesters),Sem 2 Paper 3 – Medical Microbiology,Viral and fungal pathogens,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 09:59,2442750f-5045-4015-b855-303e72405fdc,"MA – Music (2 Years, 4 Semesters)",Music – Sem 4 Paper 2 – Practical IV,"Advanced ragas: Todi, Bihag, Puriya",notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 09:59,f02b390c-4f8a-4972-a4ae-ad818cd9a6fc,"BA – Music (MP NEP 2020, 3 Years)",Music – Year 2 Sem 3 Paper 1 (Major) – Theory of Hindustani Music II,Gharana tradition,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 09:59,0c41623b-a3c2-4f9f-a01a-c59e833d5125,"MA – Music (2 Years, 4 Semesters)",Music – Sem 1 Paper 2 – Practical I: Vocal / Instrumental,Drut khayal and tarana,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 09:59,7368d49e-397e-4a2a-979f-221a8f6d5d38,"MA – Music (2 Years, 4 Semesters)",Music – Sem 3 Paper 1 – Aesthetics of Music,Aesthetics of raga,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 10:10,2174cc63-0d57-4764-a9d0-ae11d9cab635,MBBS 3rd Year Part 2 (Third Professional Part II),Paediatrics,"Malnutrition (SAM, MAM)",pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 10:13,ba8d54d4-b574-47ea-9289-098f2ff82143,MBBS 1st Year (First Professional),Biochemistry,Amino Acid Metabolism II: Individual Amino Acids and Inborn Errors,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 10:17,19e12acb-8b36-47c9-8b48-5d818470d6de,MBBS 1st Year (First Professional),Anatomy,"Lower Limb: Joints, Arches of Foot, Nerves, Veins and Applied Anatomy",pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>1.1', '<h3>1.2', '<h3>1.3', '<h3>4.1']
+"
+2026-12-19 10:25,3f448fa4-f916-4741-86a6-1d99e20f8f21,"MCom (2-year, 4 semesters)",Marketing Management – Sem 2,Services and rural marketing,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 10:29,0be70cfd-3cc0-46cb-88db-5bb654a1df78,MSc Microbiology (4 semesters),Sem 3 Paper 2 – Environmental & Agricultural Microbiology,Biogeochemical cycles,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 10:35,11952301-3726-431e-afa0-ec080a07947d,"MA – Music (2 Years, 4 Semesters)",Music – Sem 1 Paper 2 – Practical I: Vocal / Instrumental,Bilambit khayal,pdf/upload,HTTP Error 500: Internal Server Error
