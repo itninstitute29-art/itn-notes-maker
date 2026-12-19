@@ -377,3 +377,21 @@ AssertionError: ['<h3>3.1', '<h3>3.2', '<h3>3.3', '<h3>3.4', '<h3>4.1', '<h3>4.2
 2026-12-19 07:25,9cc25f48-e266-42c8-90e5-594edccefb43,LLB (3-Year),Law of Contract I (General Principles) – Sem 1,"Legality of object, void agreements and contingent contracts",notes try 1,"too few diagrams (2, need 3)"
 2026-12-19 07:25,9a391bc0-bafe-4c1d-9ec0-e6872c8e523c,"BSc Mathematics (3 years, NEP 2020)",Year 3 Sem 5 Paper 1 (Major) – Complex Analysis,Complex numbers and analytic functions,notes try 1,"too few diagrams (2, need 3)"
 2026-12-19 07:31,294ba339-7ea4-4eee-8182-55e3b9aae562,BSc Hospitality & Hotel Administration (NCHMCT),Strategic Management & Entrepreneurship – Sem 6,Franchising and management contracts,notes try 2,"too few diagrams (2, need 3)"
+2026-12-19 10:00,2aa33c96-94f6-4ab7-9b74-f2f6158bd19b,MBBS 3rd Year Part 2 (Third Professional Part II),Obstetrics & Gynaecology,Antenatal care,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 10:00,e1d54037-5721-4906-8843-5b4e7eef36ee,MBBS 3rd Year Part 2 (Third Professional Part II),Obstetrics & Gynaecology,Abnormal labour and malpresentations,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 10:00,947cc6f6-9c9b-426b-86da-b7f5d45548da,"MCom (2-year, 4 semesters)",Financial Management and Policy – Sem 2,Financial decisions and risk-return,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 10:00,325c159d-052c-4f3c-b276-c86d42b4a9e3,"BSc Microbiology (3 years, NEP 2020)",Year 3 Sem 5 Paper 1 (Major) – Medical Microbiology,Bacterial diseases,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 10:00,a3d35ff6-1d14-4fab-bcc8-ccc1c5018ef1,Modern and Organic Farming (Certificate),Modern and Organic Farming,"Organic manures, compost and vermicompost",notes try 1,"too short; too few diagrams (1, need 3)"
+2026-12-19 10:00,56eeb2a5-e635-4d11-a548-1abd4d017c1d,"MA – Music (2 Years, 4 Semesters)",Music – Sem 1 Paper 3 – History of Indian Music,Sangeet Ratnakar,notes try 1,"too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 10:00,3fa794b1-8cb3-4c92-a30e-272bf66df8e7,"MA – Music (2 Years, 4 Semesters)",Music – Sem 4 Paper 3 – Biographies and Gharanas,Jaipur-Atrauli gharana,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 10:07,67a1db28-0e49-488a-aa07-48d145318951,"MCom (2-year, 4 semesters)",Electives (Accounting & Finance / Marketing / HR) and Dissertation – Sem 4,Dissertation and viva,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-19 10:07,f9efe2fd-f7a1-444e-85a6-9d9cd1ac2bf4,MBA (DAVV Indore) – Semester IV,Derivatives & Risk Management (Finance Elective),Forwards and futures,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 10:16,2ca4e6e4-1975-495a-a519-7586c6ec7769,MBBS 3rd Year Part 2 (Third Professional Part II),Obstetrics & Gynaecology,Menstrual disorders and abnormal uterine bleeding,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 10:24,5cebadd0-9fb6-41a7-b523-4aecc112a835,BTech Mechanical – 4th Year,Power Plant Engineering,Nuclear Power,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 10:26,7ff8d6c7-f27e-45da-a353-d8ed505632fd,"BSc Microbiology (3 years, NEP 2020)",Year 2 Sem 3 Paper 2 (Major) – Microbial Biochemistry,Biomolecules,pdf/upload,"make.py: Traceback (most recent call last):
+  File ""/home/runner/work/itn-notes-maker/itn-notes-maker/maker/make.py"", line 31, in <module>
+    assert not bad, bad
+           ^^^^^^^
+AssertionError: ['<h3>2.1', '<h3>2.2', '<h3>2.3', '<h3>3.1', '<h3>3.2', '<h3>3.3', '<h3>4.1']
+"
+2026-12-19 10:30,dbf8f6b3-37d5-4cb4-a2af-c68ee880d702,Financial Literacy Foundation,Personal Finance Basics,"Banking Basics: Accounts, UPI, Cards",pdf/upload,HTTP Error 500: Internal Server Error
