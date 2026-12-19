@@ -439,3 +439,31 @@ AssertionError: ['<h3>2.1', '<h3>2.2', '<h3>2.3', '<h3>3.1', '<h3>3.2', '<h3>4.1
 2026-12-19 16:33,dd8a6990-d853-42f0-8d50-567d058fc798,BCom (3-year NEP 2020),Business Organisation / Entrepreneurship – Year 1 Sem 2 / Year 2,Forms of business organisation,pdf/upload,HTTP Error 500: Internal Server Error
 2026-12-19 16:36,32538810-0933-4e82-ba2a-3f8c2f1bbbb0,"MA – Psychology (2 Years, 4 Semesters)",Psychology – Sem 4 Paper 1 – Health Psychology,Health behaviour,pdf/upload,HTTP Error 500: Internal Server Error
 2026-12-19 16:38,dd82950e-6d75-4e04-9c24-0da1ca8eecd0,"BA – Psychology (MP NEP 2020, 3 Years)",Psychology – Year 1 Sem 2 Paper 2 (Major) – Cognitive and Motivational Processes,Emotion,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 19:09,10d38e81-a633-4cfc-b1e1-efbf64f6abbc,"MA – Sociology (2 Years, 4 Semesters)",Sociology – Sem 3 Paper 1 – Indian Sociological Thought,Iravati Karve and Louis Dumont,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 19:09,04b0b8e9-5d55-4d9c-84cd-cd794f222033,Gym / Fitness Trainer,Fitness Trainer,Injury prevention and first aid,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 19:09,e218e843-ba55-4bf6-a5b2-845bf30dca69,Yoga Wellness Instructor,Yoga Wellness Instructor,Yoga for health and lifestyle disorders,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 19:09,f26c65de-3d25-47d5-b87a-ca191ecdfca4,"BSc Statistics (3 years, NEP 2020)",Year 3 Sem 6 Paper 1 (Major) – Operations Research & Quality Control,Linear programming,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 19:09,ecc9dedf-6d94-4076-92bd-7413094d7ef1,"BSc Statistics (3 years, NEP 2020)",Year 2 Sem 3 Paper 2 (Major) – Statistical Methods & Time Series,Official statistics,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 19:09,c82e1ff7-d483-40aa-8ff4-7cc3d3a9a7c8,MSc Zoology (4 semesters),Sem 4 Paper 1 – Special Paper II (Elective),Advanced topic I,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 19:09,87b926db-1523-453e-82dc-c658e1c0760b,MSc Zoology (4 semesters),Sem 3 Paper 3 – Special Paper I (Elective),Elective unit II,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 19:09,56854fa0-b612-4d7f-97c9-cc89c7827fa5,MSc Zoology (4 semesters),Sem 4 Paper 1 – Special Paper II (Elective),Advanced topic IV,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 19:09,d39feff0-39b1-49f2-a580-c319e463bdb3,"BSc Zoology (3 years, NEP 2020)",Year 3 Sem 6 Paper 1 (Major) – Molecular Biology & Biotechnology,Recombinant DNA,notes try 1,"too few diagrams (1, need 3)"
+2026-12-19 19:09,c76e7dd9-33a0-4085-a625-94d9ff0147d6,JEE Main,Mathematics,Binomial Theorem,notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 19:09,185e9542-4278-48ad-b08d-a361ab01fe7c,JEE Main,Mathematics,Mathematical Reasoning,notes try 1,too few solved questions
+2026-12-19 19:09,604ac8c5-dd60-4867-969b-4da023c2fe59,MP Civil Judge (Junior Division) Entry Level Exam,Prelims – MP Accommodation Control Act 1961 & MP Land Revenue Code 1959,"Accommodation Control: definitions, eviction grounds (Section 12)",notes try 1,"too few diagrams (2, need 3)"
+2026-12-19 19:09,e63206ad-03bd-425e-ab5a-6f277995bb96,MPPSC State Service Exam,Prelims Paper 2 - CSAT (qualifying),Comprehension,notes try 1,"too few diagrams (1, need 3)"
+2026-12-19 19:09,92d41429-9ed0-48fe-a214-fc8b43113815,MPPSC State Service Exam,Mains GS Paper 5 - Essay / Hindi Language (as per notification),Essay writing - MP-centric topics,notes try 1,"no cover; too few solved questions; too short; too few diagrams (0, need 1)"
+2026-12-19 19:09,7eae4b52-2f7c-4913-9073-6cc79a82d10a,JNVST Class 9 (Lateral Entry),English,"Grammar - tenses, articles, prepositions, voice, narration",notes try 1,too few solved questions
+2026-12-19 19:09,02a1b297-62b3-4be6-b972-e0a85e8ad716,JNVST Class 6,Mental Ability Test,"Embedded figures, paper cutting/folding",notes try 1,too few solved questions
+2026-12-19 19:09,6bc41fc2-4833-40de-8a9a-2f1227d2ee4b,NEET-UG,Physics,Units and Measurements,notes try 1,too few solved questions
+2026-12-19 19:11,87b926db-1523-453e-82dc-c658e1c0760b,MSc Zoology (4 semesters),Sem 3 Paper 3 – Special Paper I (Elective),Elective unit II,notes try 2,"too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 19:11,185e9542-4278-48ad-b08d-a361ab01fe7c,JEE Main,Mathematics,Mathematical Reasoning,notes try 2,"too few diagrams (0, need 3)"
+2026-12-19 19:11,6bc41fc2-4833-40de-8a9a-2f1227d2ee4b,NEET-UG,Physics,Units and Measurements,notes try 2,"too few diagrams (2, need 3)"
+2026-12-19 19:17,87b926db-1523-453e-82dc-c658e1c0760b,MSc Zoology (4 semesters),Sem 3 Paper 3 – Special Paper I (Elective),Elective unit II,notes try 3,"no cover; too few solved questions; too short; too few diagrams (0, need 3)"
+2026-12-19 19:17,185e9542-4278-48ad-b08d-a361ab01fe7c,JEE Main,Mathematics,Mathematical Reasoning,notes try 3,too few solved questions
+2026-12-19 19:17,6bc41fc2-4833-40de-8a9a-2f1227d2ee4b,NEET-UG,Physics,Units and Measurements,notes try 3,too few solved questions
+2026-12-19 19:21,87b926db-1523-453e-82dc-c658e1c0760b,MSc Zoology (4 semesters),Sem 3 Paper 3 – Special Paper I (Elective),Elective unit II,notes try 4,"no cover; too few solved questions; too short; too few diagrams (0, need 1)"
+2026-12-19 19:28,02469e0e-2edd-4d8c-b10f-959573c5748b,MSc Statistics (4 semesters),Sem 3 Paper 3 – Regression Analysis / Stochastic Processes,Model diagnostics,hindi copy,"no cover, too few solved questions, too short, too few diagrams (0, need 1), not in Hindi"
+2026-12-19 19:28,a2ef741f-8831-4350-83cb-eea2d215a87b,JEE Main,Physics,Thermodynamics,hindi copy,too few solved questions
+2026-12-19 19:45,be58f968-e238-4126-b7d8-3a8ddb6ee88c,"BSc Zoology (3 years, NEP 2020)",Year 3 Sem 6 Paper 2 (Major) – Applied Zoology,Poultry and dairy,pdf/upload,HTTP Error 500: Internal Server Error
+2026-12-19 19:53,3f79c98e-50dd-472c-ac38-7d568d900c4d,"MPESB Other Exams (Forest Guard, Samooh-2/3, Sub Engineer common portion)",Common Subjects,General Hindi and English,pdf/upload,HTTP Error 500: Internal Server Error
