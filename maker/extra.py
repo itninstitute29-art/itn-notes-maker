@@ -5,7 +5,7 @@
 Both use the Batch API (half price) and count towards MAX_USD. Gemini keeps its own free queue; whichever writes first wins.
 Progress: state/x-s<SHARD>.csv (one line per PDF or mantra group), so a stopped run carries on and nothing is paid twice.
 """
-import csv, json, os, re, subprocess, time, urllib.request
+import csv, json, os, re, subprocess, time, urllib.error, urllib.request
 from pathlib import Path
 
 from lib import OUT, fn_json
@@ -47,6 +47,7 @@ Write exactly 20 questions, with answers, that a real student asks while studyin
   most important exam questions. No two questions the same.
 - a_en: correct, based on this chapter, simple words, friendly, like a teacher talking to the student.
   2 to 5 short sentences. Give a small everyday example when it helps. No markdown, no bullet symbols.
+- q_en and a_en are always in English, even when the chapter is in Hindi.
 - q_hi and a_hi: the same in simple Hindi (Devanagari). Keep technical words as students say them
   (for example 'GST', 'photosynthesis / प्रकाश संश्लेषण').
 - asks: 4 to 6 other ways students type the same question, separated by ' | ' — mix English, Hindi
@@ -195,8 +196,13 @@ def run(ctx, left_usd):
                 if not g.get("ok"): raise RuntimeError(str(g)[:200])
                 r.update(status="done" if int(g.get("saved") or 0) >= 0.8 * len(data) else "failed", detail=f"{g.get('saved', 0)}/{len(data)} saved")
                 ok_veda += int(g.get("saved") or 0)
+        except urllib.error.HTTPError as e:
+            body = e.read().decode(errors="replace")[:150]
+            r.update(status="failed", detail=f"HTTP {e.code}: {body}")
+            print(f"  ✗ {key}: HTTP {e.code} {body}", flush=True)
         except Exception as e:
             r.update(status="failed", detail=str(e)[:200])
+            print(f"  ✗ {key}: {e}", flush=True)
         r["updated"] = time.strftime("%Y-%m-%d %H:%M")
         save()
     print(f"STUDY HELP saved: {ok_qa} PDF(s)   VEDA saved: {ok_veda} mantra(s)", flush=True)
