@@ -540,12 +540,16 @@ def make_notes():
     print(f"spent so far (all jobs): ${spent:.2f} of ${MAX_USD:.0f}", flush=True)
 
     ids = [x.strip() for x in os.environ.get("CHAPTER_IDS", "").split(",") if x.strip()]
-    if ids and SHARD != 0: return  # a test runs in the first job only
     spread = int(os.environ.get("SPREAD", "0") or 0)
     if spread > 0:  # keep inside the money: this job's share of what is left
         spread = min(spread, int(max(0.0, MAX_USD - spent) / PER_CHAPTER_USD / SHARDS))
         if spread <= 0: print("money limit reached: nothing more to make", flush=True)
     rows = fn_json({"action": "chapters", "chapter_ids": ids})["chapters"] if ids else []
+    if ids:  # owner, 20 Dec 2026: a chosen list is shared by all 5 jobs (same chapter in two courses stays in one job)
+        keys = sorted({(r["lvl"], r["subj"], r["chapter"]) for r in rows})
+        mine_ids = set(keys[SHARD::SHARDS])
+        rows = [r for r in rows if (r["lvl"], r["subj"], r["chapter"]) in mine_ids]
+        print(f"chosen chapters: {len(mine_ids)} of {len(keys)} in this job", flush=True)
     stop = ("done", "failed", "no_source", "needs_review")
     if spread > 0:
         known = sum(1 for r in every.values() if r["status"] in stop)
