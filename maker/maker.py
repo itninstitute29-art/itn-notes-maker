@@ -829,8 +829,9 @@ def main():
     make_notes()
     if MANUAL or os.environ.get("CHAPTER_IDS", "").strip(): return
     wp_left = backfill(MAX_USD - spent_all())
-    # Owner, 20 Dec 2026: once every Class 1-12 written worksheet is made, Study Help (school) and the Veda Hindi meaning.
-    if not wp_left and os.environ.get("EXTRA", "1") == "1":
+    # Owner, 20 Dec 2026: Study Help (Class 1-12) and the Veda Hindi meaning in the same run as the last worksheets
+    # (first it waited until no worksheet was left; now all three finish together by morning).
+    if os.environ.get("EXTRA", "1") == "1":
         try:
             extra.run({"model": MODEL, "system": SYSTEM, "run_batch": run_batch, "text_of": text_of, "state_dir": STATE_DIR,
                        "shard": SHARD, "shards": SHARDS, "price": (PRICE_IN, PRICE_OUT, PRICE_CACHE_READ, BATCH)},

@@ -3,7 +3,7 @@ name: Make notes
 # Run: Actions tab -> "Make notes" -> Run workflow.
 on:
   schedule:
-    - cron: "23 */3 * * *"   # every 3 hours (owner, 19 Dec 2026: no idle machine) until the money limit is reached
+    - cron: "23 * * * *"   # every hour (owner, 20 Dec 2026: finish worksheets, Study Help and Veda by morning, no stops)
   workflow_dispatch:
     inputs:
       chapter_ids:
@@ -11,7 +11,7 @@ on:
         default: ""
       spread:
         description: "Or: how many new chapters per job (5 jobs run at once)"
-        default: "350"
+        default: "0"
       wp_backfill:
         description: "Written worksheets for older chapters: how many chapters per job"
         default: "80"
@@ -67,10 +67,10 @@ jobs:
           PIPELINE_TOKEN: ${{ secrets.PIPELINE_TOKEN }}
           NOTES_EMAIL: ${{ vars.NOTES_EMAIL }}
           CHAPTER_IDS: ${{ github.event.inputs.chapter_ids }}
-          SPREAD: ${{ github.event.inputs.chapter_ids != '' && '0' || github.event.inputs.spread || '350' }}
+          SPREAD: ${{ github.event.inputs.chapter_ids != '' && '0' || github.event.inputs.spread || '0' }}   # owner, 20 Dec 2026: no new notes for now (no college); money only for school work
           SHARD: ${{ matrix.shard }}
           SHARDS: "5"
-          MAX_USD: "77"   # owner, 20 Dec 2026: about $20 left on the API account; recorded spend was $70.16, so stop well before it runs out
+          MAX_USD: "85"   # owner, 20 Dec 2026: $19.50 left on the API account at recorded spend $71.69; this keeps ~$5 spare
           WP_BACKFILL: ${{ github.event.inputs.wp_backfill || '80' }}   # owner, 20 Dec 2026: written worksheets back on (about 400 chapters a run)
           MANUAL: ${{ github.event.inputs.manual == 'true' && '1' || '' }}
           EXTRA_LIMIT: ${{ github.event.inputs.extra_test || '0' }}   # owner, 20 Dec 2026: after the worksheets, Study Help (Class 1-12) + Veda Hindi
