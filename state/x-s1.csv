@@ -1,0 +1,4 @@
+key,kind,status,tries,cost_usd,detail,updated
+qa-615b4fcd-2dbc-47e4-83e3-6fd1a621c512,qa,done,1,0.00246,"18 Q&A, 29 words",2026-12-20 09:48
+qa-0e45dec1-55ef-4b81-841f-7a11ea02f93f,qa,done,1,0.00232,"16 Q&A, 29 words",2026-12-20 09:48
+veda-20746-20931,veda,done,1,0.00083,25/25 saved,2026-12-20 09:48
