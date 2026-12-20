@@ -1,4 +1,6 @@
 key,kind,status,tries,cost_usd,detail,updated
 qa-c1ddb710-d36b-44ae-a320-9fccb7f459e2,qa,done,1,0.00280,"20 Q&A, 28 words",2026-12-20 09:48
-qa-ad149a68-0ff4-4ffe-ad61-27c391ad29d2,qa,failed,1,0.00250,HTTP Error 400: Bad Request,2026-12-20 09:48
+qa-ad149a68-0ff4-4ffe-ad61-27c391ad29d2,qa,failed,2,0.00473,"HTTP 400: {""error"":""Only 12 good questions""}",2026-12-20 09:55
 veda-20747-20927,veda,done,1,0.00095,25/25 saved,2026-12-20 09:48
+qa-6275aea6-5fa5-421f-bb57-09d6e44f4d3d,qa,failed,1,0.00221,"HTTP 400: {""error"":""Only 11 good questions""}",2026-12-20 09:55
+veda-20932-21067,veda,done,1,0.00065,25/25 saved,2026-12-20 09:56
