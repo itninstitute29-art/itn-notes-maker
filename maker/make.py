@@ -23,7 +23,7 @@ import sys
 BODY = open(sys.argv[1]).read()
 # --- no chapter numbers anywhere (every board/book numbers chapters differently) ---
 BODY = re.sub(r'<h1>\s*Chapter\s+\d+\s*<br>\s*', '<h1>', BODY)
-BODY = re.sub(r'(<h2[^>]*>|<li>)\s*\d+\.\d+\s+', r'\1', BODY)
+BODY = re.sub(r'(<h[1-6][^>]*>|<li>)\s*\d+(?:\.\d+)+\s*[:.\-–]?\s*', r'\1', BODY)  # "4.1 Title" in any heading -> "Title"
 BODY = re.sub(r'Exercises\s+\d+\.(\d+)\s+to\s+\d+\.(\d+)', r'Exercises \1 to \2', BODY)
 BODY = re.sub(r'Exercise\s+\d+\.(\d+)', r'Exercise \1', BODY)
 BODY = re.sub(r'\b(Chapter|Ch\.?|Lesson|Unit)\s+\d+\s*[:.\-–]?\s*', '', BODY)
