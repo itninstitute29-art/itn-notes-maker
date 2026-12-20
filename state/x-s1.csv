@@ -2,3 +2,6 @@ key,kind,status,tries,cost_usd,detail,updated
 qa-615b4fcd-2dbc-47e4-83e3-6fd1a621c512,qa,done,1,0.00246,"18 Q&A, 29 words",2026-12-20 09:48
 qa-0e45dec1-55ef-4b81-841f-7a11ea02f93f,qa,done,1,0.00232,"16 Q&A, 29 words",2026-12-20 09:48
 veda-20746-20931,veda,done,1,0.00083,25/25 saved,2026-12-20 09:48
+qa-4904bb68-0e5c-4dbb-b0f8-7f6efad85900,qa,failed,1,0.00232,"HTTP 400: {""error"":""Only 11 good questions""}",2026-12-20 09:55
+qa-13363c50-7e59-4439-950f-e2dfd128e6b8,qa,done,1,0.00301,"21 Q&A, 30 words",2026-12-20 09:55
+veda-20936-21066,veda,done,1,0.00081,25/25 saved,2026-12-20 09:55
