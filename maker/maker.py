@@ -111,7 +111,10 @@ WS_SCHEMA = {
     "additionalProperties": False,
 }
 LEVELS = [("easy", "Easy", 1), ("medium", "Medium", 2), ("hard", "Hard", 3)]
-WP_STATE = STATE_DIR / f"wp-s{SHARD}.csv"
+# Owner, 20 Dec 2026 ("jaldi"): a WP_PARTIAL run makes only the missing levels of half-done chapters, alongside a
+# normal run (own concurrency group, own state file, no notes, no Study Help), so the two never take the same chapter.
+WP_PARTIAL = os.environ.get("WP_PARTIAL") == "1"
+WP_STATE = STATE_DIR / (f"wp-s{SHARD}-p.csv" if WP_PARTIAL else f"wp-s{SHARD}.csv")
 WP_FIELDS = ["chapter_id", "lvl", "subject", "chapter", "status", "tries", "cost_usd", "detail", "updated"]
 WP_PER_CHAPTER_USD = 0.004
 
@@ -472,6 +475,7 @@ def backfill(left_usd):
         if any(len(need_of(m)) < 3 for m in ms): return tries.get(cid, 0) < 3
         return cid not in skip
     keys = [k for k, ms in groups.items() if open_(ms)]
+    if WP_PARTIAL: keys = [k for k in keys if any(len(need_of(m)) < 3 for m in groups[k])]
     left = len(keys)
     keys = keys[SHARD::SHARDS][:want]
     if not keys: return left
@@ -816,6 +820,12 @@ def make_notes():
 
 
 def main():
+    if WP_PARTIAL:
+        if len(lib.TOKEN) < 16: sys.exit("PIPELINE_TOKEN is missing")
+        WORK.mkdir(parents=True, exist_ok=True)
+        print(f"missing worksheet levels only; spent so far (all jobs): ${spent_all():.2f} of ${MAX_USD:.0f}", flush=True)
+        backfill(MAX_USD - spent_all())
+        return
     make_notes()
     if MANUAL or os.environ.get("CHAPTER_IDS", "").strip(): return
     wp_left = backfill(MAX_USD - spent_all())
