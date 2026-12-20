@@ -2,3 +2,6 @@ key,kind,status,tries,cost_usd,detail,updated
 qa-b9fa1cf8-f8af-45ac-a551-b6d49d991768,qa,done,1,0.00315,"18 Q&A, 29 words",2026-12-20 09:48
 qa-37e4b0bf-c87a-4355-9cde-a62139891733,qa,done,1,0.00317,"19 Q&A, 29 words",2026-12-20 09:48
 veda-20495-20940,veda,done,1,0.00084,25/25 saved,2026-12-20 09:48
+qa-8667ab71-7320-4801-b383-8c0a8ef68420,qa,done,1,0.00288,"18 Q&A, 27 words",2026-12-20 09:55
+qa-6ca4ccce-ef16-4f5e-ae2a-f67c17f573e1,qa,done,1,0.00252,"17 Q&A, 27 words",2026-12-20 09:55
+veda-20945-20985,veda,done,1,0.00081,25/25 saved,2026-12-20 09:55
