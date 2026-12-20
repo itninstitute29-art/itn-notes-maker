@@ -420,11 +420,20 @@ def wp_request(ch, text):
     return paper.paper_request(ch, text, MODEL, SYSTEM, own_language(ch))
 
 
+def need_of(m):
+    """Levels (1 Easy, 2 Medium, 3 Hard) this chapter row still lacks; old servers send no list = all three."""
+    miss = m.get("missing")
+    return set(miss) if isinstance(miss, list) else {1, 2, 3}
+
+
 def publish_papers(ch, members, data, name):
-    """Written worksheets (Easy/Medium/Hard PDFs with answer key) for every stream of the chapter. Returns e.g. '3/3'."""
+    """Written worksheets (Easy/Medium/Hard PDFs with answer key) for every stream of the chapter.
+    Only levels a chapter still lacks are made, so a half-done chapter gets no double copies. Returns e.g. '3/3'."""
     lang = "hi" if own_language(ch) else "en"
+    need = set().union(*(need_of(m) for m in members))
     made = 0
     for key, label, no in LEVELS:
+        if no not in need: continue
         lv = paper.check_paper(data.get(key) or {})
         if not lv: continue
         body, n = paper.paper_html(ch, key, lv, lang)
@@ -433,11 +442,12 @@ def publish_papers(ch, members, data, name):
         pdf, _ = render(body, f"{name}-ws-{key}", title, lang, min_pages=1)
         path = upload(pdf, f"materials/{ch['course_id']}/{name}-ws-{key}.pdf")
         for m in members:
+            if no not in need_of(m): continue
             r = fn_json({"action": "wsfile", "topic_id": m["topic_id"], "course_id": m["course_id"],
                          "title": f"Worksheet {no} — {label}", "file_path": path, "sort_order": no, "is_free": no == 1})
             if not r.get("ok"): raise RuntimeError(f"wsfile: {r}")
         made += 1
-    return f"{made}/3"
+    return f"{made}/{len(need)}"
 
 
 def backfill(left_usd):
@@ -447,13 +457,21 @@ def backfill(left_usd):
     want = min(want, int(left_usd / WP_PER_CHAPTER_USD / SHARDS))
     if want <= 0: return
     rows = {r["chapter_id"]: r for r in read_csv(WP_STATE)}
-    skip = {cid for p in STATE_DIR.glob("wp-s*.csv") for cid, r in ((r["chapter_id"], r) for r in read_csv(p))
-            if r["status"] == "done" or int(r.get("tries") or 0) >= 2}
+    old = [r for p in STATE_DIR.glob("wp-s*.csv") for r in read_csv(p)]
+    skip = {r["chapter_id"] for r in old if r["status"] == "done" or int(r.get("tries") or 0) >= 2}
+    tries = {}
+    for r in old: tries[r["chapter_id"]] = tries.get(r["chapter_id"], 0) + int(r.get("tries") or 0)
     got = fn_json({"action": "wp_todo", "limit": min(5000, (want + len(skip)) * SHARDS)})["chapters"]
     groups = {}
     for r in got:
         if school(r): groups.setdefault((r["lvl"], r["subj"], r["chapter"]), []).append(r)
-    keys = [k for k, ms in groups.items() if min(m["chapter_id"] for m in ms) not in skip]
+
+    def open_(ms):
+        cid = min(m["chapter_id"] for m in ms)
+        # A chapter with only some levels made (one level failed its check) gets up to 3 tries in all.
+        if any(len(need_of(m)) < 3 for m in ms): return tries.get(cid, 0) < 3
+        return cid not in skip
+    keys = [k for k, ms in groups.items() if open_(ms)]
     left = len(keys)
     keys = keys[SHARD::SHARDS][:want]
     if not keys: return left
@@ -489,7 +507,7 @@ def backfill(left_usd):
             r["cost_usd"] = f"{float(r.get('cost_usd') or 0) + cost:.5f}"
             name = f"itn-{slugify(ch['lvl'])[:30]}-{slugify(ch['chapter'])}-{cid[:8]}"
             done = publish_papers(ch, ms, json.loads(text_of(m)), name)
-            r.update(status="done" if done != "0/3" else "failed", detail=f"written worksheets {done}")
+            r.update(status="failed" if done.startswith("0/") else "done", detail=f"written worksheets {done}")
             print(f"  ✓ written worksheets: {ch['chapter']} ({done})", flush=True)
         except Exception as e:
             r.update(status="failed", detail=str(e)[:200])
