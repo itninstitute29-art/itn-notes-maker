@@ -14,7 +14,11 @@ on:
         default: "350"
       wp_backfill:
         description: "Written worksheets for older chapters: how many chapters per job"
-        default: "0"
+        default: "80"
+      manual:
+        description: "Hand-written notes only (no AI cost) for the chapter ids above"
+        type: boolean
+        default: false
       keep_pdfs:
         description: "Keep the made PDFs for 1 day (to check a test)"
         type: boolean
@@ -59,8 +63,9 @@ jobs:
           SPREAD: ${{ github.event.inputs.chapter_ids != '' && '0' || github.event.inputs.spread || '350' }}
           SHARD: ${{ matrix.shard }}
           SHARDS: "5"
-          MAX_USD: "95"
-          WP_BACKFILL: ${{ github.event.inputs.wp_backfill || '0' }}   # owner, 19 Dec 2026: off until all new notes are made
+          MAX_USD: "77"   # owner, 20 Dec 2026: about $20 left on the API account; recorded spend was $70.16, so stop well before it runs out
+          WP_BACKFILL: ${{ github.event.inputs.wp_backfill || '80' }}   # owner, 20 Dec 2026: written worksheets back on (about 400 chapters a run)
+          MANUAL: ${{ github.event.inputs.manual == 'true' && '1' || '' }}
           MAX_WAIT_MIN: "300"
         run: python3 maker.py
       - name: Save progress (state/ files)
@@ -71,7 +76,7 @@ jobs:
           git add state 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -qm "Notes progress (job ${{ matrix.shard }})"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i * 7)); done
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && exit 0; sleep $((i * 7)); done
           exit 1
       - name: Keep PDFs for checking (1 day)
         if: always() && github.event.inputs.keep_pdfs == 'true'

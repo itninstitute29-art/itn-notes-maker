@@ -35,6 +35,9 @@ ROOT = HERE.parent
 SHARD = int(os.environ.get("SHARD", "0") or 0)
 SHARDS = max(1, int(os.environ.get("SHARDS", "1") or 1))
 MAX_USD = float(os.environ.get("MAX_USD", "95") or 95)        # all runs together stop here
+# owner, 20 Dec 2026: chapters that kept failing get hand-written notes (stored privately in Supabase, never in this repo).
+# MANUAL=1 makes PDFs only from those, with no Claude request at all ($0); a chapter with no hand-written notes is skipped.
+MANUAL = os.environ.get("MANUAL", "") == "1"
 MCQ_WS = False  # owner, 19 Dec 2026: no online MCQ worksheets and no hidden MCQ bank for any course (too easy); written worksheets stay for Class 1-12
 PER_CHAPTER_USD = 0.0095                                         # measured: ~$0.009-0.012 a chapter
 STATE_DIR = ROOT / "state"
@@ -576,16 +579,41 @@ def make_notes():
             state[cid] = dict(every.get(cid) or {"chapter_id": cid, "lvl": ch["lvl"], "subject": ch["subject"],
                                                   "chapter": ch["chapter"], "status": "new", "tries": "0"})
             if ids: state[cid].update(status="new", tries="0")
+        elif MANUAL and state[cid]["status"] == "failed":  # a chapter that failed before gets its hand-written notes now
+            state[cid].update(status="new")
     save_state(state)
     todo = [cid for cid in groups if state[cid]["status"] not in stop]
     print(f"{len(todo)} chapter(s) to make with {MODEL} (job {SHARD + 1} of {SHARDS})", flush=True)
     if not todo: return
 
     first = {cid: next(m for m in groups[cid] if m["chapter_id"] == cid) for cid in todo}
-    text, en, ws, wp = {}, {}, {}, {}
+    text, en, ws, wp, hi = {}, {}, {}, {}, {}
+
+    if MANUAL:  # hand-written notes: checked like Claude's, then straight to the PDFs
+        got = fn_json({"action": "manual", "chapter_ids": [m["chapter_id"] for c in todo for m in groups[c]]}).get("notes") or {}
+        for cid in todo:
+            ch = first[cid]
+            note = next((got[m["chapter_id"]] for m in groups[cid] if m["chapter_id"] in got), None)
+            if not note:
+                print(f"  - no hand-written notes: {ch['chapter']}", flush=True)
+                continue
+            html = clean(note["en"])
+            why = check(html, ch, last_try=True)
+            if why:
+                set_row(state, cid, status="failed", detail="hand-written: " + "; ".join(why))
+                print(f"  ✗ hand-written {ch['chapter']}: {'; '.join(why)}", flush=True)
+                continue
+            en[cid] = html
+            if note.get("hi") and not own_language(ch) and not no_hindi(ch):
+                h = clean(note["hi"])
+                bad = check(h, ch, hindi_copy=True, want_q=html.count('class="q"'))
+                if bad: error(state[cid], "hindi copy (hand-written)", ", ".join(bad))
+                else: hi[cid] = h
+            set_row(state, cid, status="notes_ok", detail="hand-written")
+            print(f"  ✓ hand-written notes: {ch['chapter']}", flush=True)
 
     # 1) chapter text
-    for cid in todo:
+    for cid in ([] if MANUAL else todo):
         ch = first[cid]
         try:
             url, t = chapter_text(ch)
@@ -673,9 +701,8 @@ def make_notes():
                 if round_no == MAX_TRIES - 1: set_row(state, cid, status="failed", detail=str(e)[:200])
 
     # 3) Hindi copy (one translation of the English notes)
-    hi = {}
     need = [cid for cid in en if not own_language(first[cid]) and not no_hindi(first[cid])]
-    if need:
+    if need and not MANUAL:
         bid, res = run_batch({f"h-{cid}": hindi_request(first[cid], en[cid]) for cid in need})
         for cid in need:
             set_row(state, cid, hindi_batch=bid)
@@ -768,7 +795,7 @@ def make_notes():
 
 def main():
     make_notes()
-    if os.environ.get("CHAPTER_IDS", "").strip(): return
+    if MANUAL or os.environ.get("CHAPTER_IDS", "").strip(): return
     backfill(MAX_USD - spent_all())
 
 
