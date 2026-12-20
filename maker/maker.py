@@ -26,6 +26,7 @@ from pathlib import Path
 
 import anthropic
 
+import extra
 import lib
 import paper
 from lib import CACHE, OUT, PROMPT, TRANSLATE, clean, check, find_source, fn_json, own_language, register, render, slugify, upload, upload_html
@@ -453,8 +454,9 @@ def backfill(left_usd):
     for r in got:
         if school(r): groups.setdefault((r["lvl"], r["subj"], r["chapter"]), []).append(r)
     keys = [k for k, ms in groups.items() if min(m["chapter_id"] for m in ms) not in skip]
+    left = len(keys)
     keys = keys[SHARD::SHARDS][:want]
-    if not keys: return
+    if not keys: return left
     print(f"\nWRITTEN WORKSHEETS (older chapters): {len(keys)} chapter(s)", flush=True)
 
     def save():
@@ -498,12 +500,14 @@ def backfill(left_usd):
     if made:
         per = sum(float(r["cost_usd"]) for r in made) / len(made)
         print(f"WRITTEN WORKSHEETS PER CHAPTER: ${per:.4f}", flush=True)
+    return left
 
 
 def spent_all():
     _, every = load_state()
     s = sum(float(r.get("cost_usd") or 0) for r in every.values())
-    return s + sum(float(r.get("cost_usd") or 0) for p in STATE_DIR.glob("wp-s*.csv") for r in read_csv(p))
+    s += sum(float(r.get("cost_usd") or 0) for p in STATE_DIR.glob("wp-s*.csv") for r in read_csv(p))
+    return s + extra.spent(STATE_DIR)
 
 
 def run_batch(reqs):
@@ -796,7 +800,15 @@ def make_notes():
 def main():
     make_notes()
     if MANUAL or os.environ.get("CHAPTER_IDS", "").strip(): return
-    backfill(MAX_USD - spent_all())
+    wp_left = backfill(MAX_USD - spent_all())
+    # Owner, 20 Dec 2026: once every Class 1-12 written worksheet is made, Study Help (school) and the Veda Hindi meaning.
+    if not wp_left and os.environ.get("EXTRA", "1") == "1":
+        try:
+            extra.run({"model": MODEL, "system": SYSTEM, "run_batch": run_batch, "text_of": text_of, "state_dir": STATE_DIR,
+                       "shard": SHARD, "shards": SHARDS, "price": (PRICE_IN, PRICE_OUT, PRICE_CACHE_READ, BATCH)},
+                      MAX_USD - spent_all())
+        except Exception as e:
+            print(f"STUDY HELP / VEDA stopped: {e}", flush=True)
 
 
 if __name__ == "__main__":

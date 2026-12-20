@@ -19,6 +19,9 @@ on:
         description: "Hand-written notes only (no AI cost) for the chapter ids above"
         type: boolean
         default: false
+      extra_test:
+        description: "Study Help + Veda test: how many PDFs per job (0 = normal)"
+        default: "0"
       keep_pdfs:
         description: "Keep the made PDFs for 1 day (to check a test)"
         type: boolean
@@ -66,6 +69,7 @@ jobs:
           MAX_USD: "77"   # owner, 20 Dec 2026: about $20 left on the API account; recorded spend was $70.16, so stop well before it runs out
           WP_BACKFILL: ${{ github.event.inputs.wp_backfill || '80' }}   # owner, 20 Dec 2026: written worksheets back on (about 400 chapters a run)
           MANUAL: ${{ github.event.inputs.manual == 'true' && '1' || '' }}
+          EXTRA_LIMIT: ${{ github.event.inputs.extra_test || '0' }}   # owner, 20 Dec 2026: after the worksheets, Study Help (Class 1-12) + Veda Hindi
           MAX_WAIT_MIN: "300"
         run: python3 maker.py
       - name: Save progress (state/ files)
