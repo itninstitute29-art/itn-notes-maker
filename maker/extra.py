@@ -120,7 +120,7 @@ def run(ctx, left_usd):
 
     def stuck(key):
         r = rows.get(key)
-        return r is not None and (r["status"] == "done" or int(r.get("tries") or 0) >= 2)
+        return r is not None and (r["status"] == "done" or int(r.get("tries") or 0) >= 3)
 
     reqs, jobs = {}, {}
     test = int(os.environ.get("EXTRA_LIMIT", "0") or 0)   # a small test run: this many PDFs and 1 Veda group a job
