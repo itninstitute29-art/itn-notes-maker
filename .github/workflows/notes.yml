@@ -25,7 +25,7 @@ on:
         default: false
 
 concurrency:
-  group: notes
+  group: notes-${{ github.event.inputs.manual == 'true' && 'manual' || 'main' }}   # hand-written-notes runs ($0) do not wait for the worksheet runs
   cancel-in-progress: false
 
 permissions:
